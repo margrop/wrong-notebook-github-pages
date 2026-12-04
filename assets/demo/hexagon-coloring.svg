@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%" font-family="sans-serif">
+  <rect x="0" y="0" width="800" height="500" fill="#ffffff"/>
+
+  <text x="400" y="32" text-anchor="middle" font-size="26" font-weight="700" fill="#1f2937">六边形三角区域染色</text>
+  <text x="400" y="55" text-anchor="middle" font-size="18" fill="#607d8b">五种颜色可选，相邻区域必须不同色</text>
+
+  <rect x="390" y="66" width="380" height="344" rx="8" fill="#ffffff" stroke="#cfd8dc" stroke-width="2">
+    <animate attributeName="stroke" values="#cfd8dc;#43a047" begin="25s" dur="0.4s" fill="freeze"/>
+  </rect>
+  <line x1="374" y1="74" x2="374" y2="404" stroke="#e0e0e0" stroke-width="2"/>
+
+  <g>
+    <g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="0s" dur="0.4s" fill="freeze"/>
+      <polygon points="245,205 245,85 350,145" fill="#f4f7f9">
+        <animate attributeName="fill" values="#f4f7f9;#e53935" begin="5s" dur="0.6s" fill="freeze"/>
+      </polygon>
+      <polygon points="245,205 350,145 350,265" fill="#f4f7f9">
+        <animate attributeName="fill" values="#f4f7f9;#fb8c00" begin="25.2s" dur="0.5s" fill="freeze"/>
+      </polygon>
+      <polygon points="245,205 350,265 245,325" fill="#f4f7f9">
+        <animate attributeName="fill" values="#f4f7f9;#1e88e5" begin="25.2s" dur="0.5s" fill="freeze"/>
+      </polygon>
+      <polygon points="245,205 245,325 140,265" fill="#f4f7f9">
+        <animate attributeName="fill" values="#f4f7f9;#43a047" begin="25.2s" dur="0.5s" fill="freeze"/>
+      </polygon>
+      <polygon points="245,205 140,265 140,145" fill="#f4f7f9">
+        <animate attributeName="fill" values="#f4f7f9;#fdd835" begin="25.2s" dur="0.5s" fill="freeze"/>
+      </polygon>
+      <polygon points="245,205 140,145 245,85" fill="#f4f7f9">
+        <animate attributeName="fill" values="#f4f7f9;#fb8c00" begin="25.2s" dur="0.5s" fill="freeze"/>
+      </polygon>
+    </g>
+
+    <polygon points="245,85 350,145 350,265 245,325 140,265 140,145" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round" stroke-dasharray="720" stroke-dashoffset="720">
+      <animate attributeName="stroke-dashoffset" from="720" to="0" begin="0.2s" dur="1.2s" fill="freeze"/>
+    </polygon>
+    <line x1="245" y1="85" x2="245" y2="325" stroke="#111827" stroke-width="2.5" stroke-dasharray="420" stroke-dashoffset="420">
+      <animate attributeName="stroke-dashoffset" from="420" to="0" begin="0.5s" dur="0.8s" fill="freeze"/>
+    </line>
+    <line x1="350" y1="145" x2="140" y2="265" stroke="#111827" stroke-width="2.5" stroke-dasharray="420" stroke-dashoffset="420">
+      <animate attributeName="stroke-dashoffset" from="420" to="0" begin="0.7s" dur="0.8s" fill="freeze"/>
+    </line>
+    <line x1="350" y1="265" x2="140" y2="145" stroke="#111827" stroke-width="2.5" stroke-dasharray="420" stroke-dashoffset="420">
+      <animate attributeName="stroke-dashoffset" from="420" to="0" begin="0.9s" dur="0.8s" fill="freeze"/>
+    </line>
+
+    <polygon points="245,205 350,145 350,265" fill="#1e88e5" opacity="0">
+      <animate attributeName="opacity" values="0;0.28;0" keyTimes="0;0.25;1" begin="15.2s" dur="1.2s" fill="freeze"/>
+    </polygon>
+    <polygon points="245,205 350,265 245,325" fill="#1e88e5" opacity="0">
+      <animate attributeName="opacity" values="0;0.28;0" keyTimes="0;0.25;1" begin="16.2s" dur="1.2s" fill="freeze"/>
+    </polygon>
+    <polygon points="245,205 245,325 140,265" fill="#1e88e5" opacity="0">
+      <animate attributeName="opacity" values="0;0.28;0" keyTimes="0;0.25;1" begin="17.2s" dur="1.2s" fill="freeze"/>
+    </polygon>
+    <polygon points="245,205 140,265 140,145" fill="#1e88e5" opacity="0">
+      <animate attributeName="opacity" values="0;0.28;0" keyTimes="0;0.25;1" begin="20.2s" dur="1.2s" fill="freeze"/>
+    </polygon>
+    <polygon points="245,205 140,145 245,85" fill="#1e88e5" opacity="0">
+      <animate attributeName="opacity" values="0;0.28;0" keyTimes="0;0.25;1" begin="21.2s" dur="1.2s" fill="freeze"/>
+    </polygon>
+
+    <g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="0.8s" dur="0.5s" fill="freeze"/>
+      <text x="282" y="128" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">A
+        <animate attributeName="fill" values="#1f2937;#ffffff" begin="5s" dur="0.5s" fill="freeze"/>
+      </text>
+      <text x="319" y="211" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">B</text>
+      <text x="282" y="284" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">C
+        <animate attributeName="fill" values="#1f2937;#ffffff" begin="25.2s" dur="0.5s" fill="freeze"/>
+      </text>
+      <text x="208" y="284" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">D
+        <animate attributeName="fill" values="#1f2937;#ffffff" begin="25.2s" dur="0.5s" fill="freeze"/>
+      </text>
+      <text x="171" y="211" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">E</text>
+      <text x="208" y="128" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">F</text>
+    </g>
+
+    <text x="245" y="357" text-anchor="middle" font-size="18" fill="#1e88e5" opacity="0">相邻环：A → B → C → D → E → F → A
+      <animate attributeName="opacity" from="0" to="1" begin="1.3s" dur="0.4s" fill="freeze"/>
+    </text>
+    <text x="245" y="383" text-anchor="middle" font-size="18" fill="#43a047" opacity="0">一种合法染色示例（不参与计数）
+      <animate attributeName="opacity" from="0" to="1" begin="25.2s" dur="0.4s" fill="freeze"/>
+    </text>
+  </g>
+
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" begin="0s" dur="0.4s" fill="freeze"/>
+    <animate attributeName="opacity" from="1" to="0" begin="4.8s" dur="0.2s" fill="freeze"/>
+    <text x="580" y="155" text-anchor="middle" font-size="22" font-weight="700" fill="#1e88e5">先观察相邻关系</text>
+    <text x="580" y="191" text-anchor="middle" font-size="20" fill="#455a64">相邻区域共用一条边</text>
+    <text x="580" y="225" text-anchor="middle" font-size="20" fill="#455a64">再开始分类计数</text>
+  </g>
+
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" begin="5s" dur="0.3s" fill="freeze"/>
+    <animate attributeName="opacity" from="1" to="0" begin="9.8s" dur="0.2s" fill="freeze"/>
+    <rect x="405" y="96" width="350" height="96" rx="7" fill="#fff8e1" stroke="#ffcc80" stroke-width="1.5"/>
+    <text x="420" y="120" font-size="20" font-weight="700" fill="#6d4c41">固定 A 后，5 种颜色等价</text>
+    <circle cx="430" cy="148" r="14" fill="#e53935"/>
+    <circle cx="490" cy="148" r="14" fill="#fb8c00"/>
+    <circle cx="550" cy="148" r="14" fill="#1e88e5"/>
+    <circle cx="610" cy="148" r="14" fill="#43a047"/>
+    <circle cx="670" cy="148" r="14" fill="#fdd835"/>
+    <text x="430" y="181" text-anchor="middle" font-size="18" fill="#455a64">红</text>
+    <text x="490" y="181" text-anchor="middle" font-size="18" fill="#455a64">橙</text>
+    <text x="550" y="181" text-anchor="middle" font-size="18" fill="#455a64">蓝</text>
+    <text x="610" y="181" text-anchor="middle" font-size="18" fill="#455a64">绿</text>
+    <text x="670" y="181" text-anchor="middle" font-size="18" fill="#455a64">黄</text>
+  </g>
+
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" begin="10s" dur="0.35s" fill="freeze"/>
+    <text x="405" y="84" font-size="20" font-weight="700" fill="#263238">固定 A 后的状态转移</text>
+
+    <rect x="405" y="94" width="85" height="31" rx="5" fill="#e8f5e9"/>
+    <text x="447" y="115" text-anchor="middle" font-size="19" font-weight="700" fill="#2e7d32">当前同A</text>
+    <text x="505" y="108" font-size="18" fill="#37474f">下一块：同 0，异 4</text>
+    <text x="505" y="130" font-size="18" fill="#607d8b">4 种可用色都与 A 异</text>
+
+    <rect x="405" y="143" width="85" height="31" rx="5" fill="#e3f2fd"/>
+    <text x="447" y="164" text-anchor="middle" font-size="19" font-weight="700" fill="#1565c0">当前异A</text>
+    <text x="505" y="154" font-size="18" fill="#37474f">下一块：同 1，异 3</text>
+    <text x="505" y="174" font-size="18" fill="#607d8b">其中 1 种就是 A 的颜色</text>
+
+    <text x="430" y="197" text-anchor="middle" font-size="18" font-weight="700" fill="#455a64">区域</text>
+    <text x="545" y="197" text-anchor="middle" font-size="18" font-weight="700" fill="#455a64">同 A</text>
+    <text x="680" y="197" text-anchor="middle" font-size="18" font-weight="700" fill="#455a64">异 A</text>
+    <line x1="405" y1="205" x2="755" y2="205" stroke="#b0bec5" stroke-width="1.5"/>
+
+    <text x="430" y="226" text-anchor="middle" font-size="18" font-weight="700" fill="#e53935">A</text>
+    <text x="545" y="226" text-anchor="middle" font-size="18" fill="#37474f">1</text>
+    <text x="680" y="226" text-anchor="middle" font-size="18" fill="#37474f">0</text>
+    <line x1="405" y1="234" x2="755" y2="234" stroke="#e0e0e0" stroke-width="1"/>
+  </g>
+
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" begin="15.2s" dur="0.3s" fill="freeze"/>
+    <text x="430" y="250" text-anchor="middle" font-size="18" font-weight="700" fill="#37474f">B</text>
+    <text x="545" y="250" text-anchor="middle" font-size="18" fill="#37474f">0</text>
+    <text x="680" y="250" text-anchor="middle" font-size="18" fill="#37474f">4</text>
+    <line x1="405" y1="258" x2="755" y2="258" stroke="#e0e0e0" stroke-width="1"/>
+  </g>
+
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" begin="16.2s" dur="0.3s" fill="freeze"/>
+    <text x="430" y="276" text-anchor="middle" font-size="18" font-weight="700" fill="#37474f">C</text>
+    <text x="545" y="276" text-anchor="middle" font-size="18" fill="#37474f">4</text>
+    <text x="680" y="276" text-anchor="middle" font-size="18" fill="#37474f">12</text>
+    <line x1="405" y1="284" x2="755" y2="284" stroke="#e0e0e0" stroke-width="1"/>
+  </g>
+
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" begin="17.2s" dur="0.3s" fill="freeze"/>
+    <text x="430" y="302" text-anchor="middle" font-size="18" font-weight="700" fill="#37474f">D</text>
+    <text x="545" y="302" text-anchor="middle" font-size="18" fill="#37474f">12</text>
+    <text x="680" y="302" text-anchor="middle" font-size="18" fill="#37474f">52</text>
+    <line x1="405" y1="310" x2="755" y2="310" stroke="#e0e0e0" stroke-width="1"/>
+  </g>
+
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" begin="20.2s" dur="0.3s" fill="freeze"/>
+    <text x="430" y="328" text-anchor="middle" font-size="18" font-weight="700" fill="#37474f">E</text>
+    <text x="545" y="328" text-anchor="middle" font-size="18" fill="#37474f">52</text>
+    <text x="680" y="328" text-anchor="middle" font-size="18" fill="#37474f">204</text>
+    <line x1="405" y1="336" x2="755" y2="336" stroke="#e0e0e0" stroke-width="1"/>
+  </g>
+
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" begin="21.2s" dur="0.3s" fill="freeze"/>
+    <text x="430" y="354" text-anchor="middle" font-size="18" font-weight="700" fill="#37474f">F</text>
+    <text x="545" y="354" text-anchor="middle" font-size="18" fill="#37474f">204</text>
+    <text x="680" y="354" text-anchor="middle" font-size="18" fill="#37474f">820</text>
+    <line x1="405" y1="362" x2="755" y2="362" stroke="#e0e0e0" stroke-width="1"/>
+  </g>
+
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" begin="25s" dur="0.35s" fill="freeze"/>
+    <rect x="405" y="340" width="350" height="23" rx="4" fill="#fff3f3"/>
+    <line x1="528" y1="348" x2="562" y2="348" stroke="#e53935" stroke-width="3"/>
+    <text x="610" y="354" text-anchor="middle" font-size="18" font-weight="700" fill="#e53935">不可用</text>
+    <rect x="405" y="366" width="350" height="37" rx="6" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+    <text x="580" y="391" text-anchor="middle" font-size="22" font-weight="700" fill="#2e7d32">总数：5 × 820 = 4100 种</text>
+  </g>
+
+  <rect x="0" y="423" width="800" height="77" fill="#f8fafc"/>
+  <line x1="0" y1="423" x2="800" y2="423" stroke="#1e88e5" stroke-width="3"/>
+
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" begin="0s" dur="0.25s" fill="freeze"/>
+    <animate attributeName="opacity" from="1" to="0" begin="5s" dur="0.25s" fill="freeze"/>
+    <rect x="18" y="440" width="5" height="34" rx="2" fill="#1e88e5"/>
+    <text x="400" y="448" text-anchor="middle" font-size="20" fill="#1f2937">
+      <tspan x="400" dy="0">六个区域首尾相接，构成一个环</tspan>
+      <tspan x="400" dy="27">A—B—C—D—E—F—A 均相邻</tspan>
+    </text>
+  </g>
+
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" begin="5s" dur="0.25s" fill="freeze"/>
+    <animate attributeName="opacity" from="1" to="0" begin="10s" dur="0.25s" fill="freeze"/>
+    <rect x="18" y="440" width="5" height="34" rx="2" fill="#e53935"/>
+    <text x="400" y="448" text-anchor="middle" font-size="20" fill="#1f2937">
+      <tspan x="400" dy="0">先固定 A 的颜色，共有 5 种选择</tspan>
+      <tspan x="400" dy="27">颜色虽不同，但计数过程完全相同</tspan>
+    </text>
+  </g>
+
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" begin="10s" dur="0.25s" fill="freeze"/>
+    <animate attributeName="opacity" from="1" to="0" begin="15s" dur="0.25s" fill="freeze"/>
+    <rect x="18" y="440" width="5" height="34" rx="2" fill="#43a047"/>
+    <text x="400" y="448" text-anchor="middle" font-size="20" fill="#1f2937">
+      <tspan x="400" dy="0">将当前颜色分成“同A”和“异A”</tspan>
+      <tspan x="400" dy="27">从 B 开始，分别记录两类方案数</tspan>
+    </text>
+  </g>
+
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" begin="15s" dur="0.25s" fill="freeze"/>
+    <animate attributeName="opacity" from="1" to="0" begin="20s" dur="0.25s" fill="freeze"/>
+    <rect x="18" y="440" width="5" height="34" rx="2" fill="#1e88e5"/>
+    <text x="400" y="448" text-anchor="middle" font-size="20" fill="#1f2937">
+      <tspan x="400" dy="0">每次递推到下一块，并更新两类计数</tspan>
+      <tspan x="400" dy="27">到 D：同A 12，异A 52</tspan>
+    </text>
+  </g>
+
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" begin="20s" dur="0.25s" fill="freeze"/>
+    <animate attributeName="opacity" from="1" to="0" begin="25s" dur="0.25s" fill="freeze"/>
+    <rect x="18" y="440" width="5" height="34" rx="2" fill="#fb8c00"/>
+    <text x="400" y="448" text-anchor="middle" font-size="20" fill="#1f2937">
+      <tspan x="400" dy="0">继续递推到 E、F 的方案数</tspan>
+      <tspan x="400" dy="27">E：52、204；F：204、820</tspan>
+    </text>
+  </g>
+
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" begin="25s" dur="0.25s" fill="freeze"/>
+    <rect x="18" y="440" width="5" height="34" rx="2" fill="#43a047"/>
+    <text x="400" y="448" text-anchor="middle" font-size="20" fill="#1f2937">
+      <tspan x="400" dy="0">F 与 A 相邻，只能取“异A”的 820 种</tspan>
+      <tspan x="400" dy="27">总数：5 × 820 = 4100 种</tspan>
+    </text>
+  </g>
+</svg>

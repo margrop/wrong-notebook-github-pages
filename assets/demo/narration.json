@@ -1,0 +1,73 @@
+{
+  "duration": 25,
+  "zh": {
+    "svg": "hexagon-coloring.svg",
+    "segments": [
+      {
+        "begin": 0,
+        "text": "六个区域首尾相接，构成一个环，A、B、C、D、E、F、A 均相邻。",
+        "audio": "tts/zh-0.mp3"
+      },
+      {
+        "begin": 5,
+        "text": "先固定 A 的颜色，共有 5 种选择。颜色虽不同，但计数过程完全相同。",
+        "audio": "tts/zh-1.mp3"
+      },
+      {
+        "begin": 10,
+        "text": "将当前颜色分成同 A 和异 A 两类。从 B 开始，分别记录两类方案数。",
+        "audio": "tts/zh-2.mp3"
+      },
+      {
+        "begin": 15,
+        "text": "每次递推到下一块，并更新两类计数。到 D 时，同 A 有 12 种，异 A 有 52 种。",
+        "audio": "tts/zh-3.mp3"
+      },
+      {
+        "begin": 20,
+        "text": "继续递推到 E 和 F 的方案数：E 是 52 和 204，F 是 204 和 820。",
+        "audio": "tts/zh-4.mp3"
+      },
+      {
+        "begin": 25,
+        "text": "F 与 A 相邻，只能取异 A 的 820 种。所以总数是 5 乘 820，等于 4100 种。",
+        "audio": "tts/zh-5.mp3"
+      }
+    ]
+  },
+  "en": {
+    "svg": "hexagon-coloring-en.svg",
+    "segments": [
+      {
+        "begin": 0,
+        "text": "Six regions form a closed ring, where A, B, C, D, E, F, and A are each adjacent.",
+        "audio": "tts/en-0.mp3"
+      },
+      {
+        "begin": 5,
+        "text": "First fix the color of A with 5 choices. By symmetry, each color gives the same count.",
+        "audio": "tts/en-1.mp3"
+      },
+      {
+        "begin": 10,
+        "text": "Split states into same as A and different from A, and track both counts starting from B.",
+        "audio": "tts/en-2.mp3"
+      },
+      {
+        "begin": 15,
+        "text": "Step through each region and update both counts. At D, same as A is 12 and different is 52.",
+        "audio": "tts/en-3.mp3"
+      },
+      {
+        "begin": 20,
+        "text": "Continue to E and F: E has 52 and 204, and F has 204 and 820.",
+        "audio": "tts/en-4.mp3"
+      },
+      {
+        "begin": 25,
+        "text": "Since F touches A, only the 820 different-color cases are valid. Total: 5 times 820 equals 4100.",
+        "audio": "tts/en-5.mp3"
+      }
+    ]
+  }
+}

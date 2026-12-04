@@ -165,8 +165,26 @@
           <div class="preview-panel" id="preview-panel" role="tabpanel" aria-labelledby="tab-notebook" tabindex="0">
             <div class="preview-toolbar"><span class="window-dots"><i></i><i></i><i></i></span><span id="preview-window-title">我的错题本</span><button type="button" class="preview-expand" id="expand-preview" aria-label="放大当前界面"><svg class="icon small"><use href="#i-expand"/></svg><span>放大查看</span></button></div>
             <button class="image-button preview-image-button" id="preview-image-button" type="button" aria-label="放大错题管理截图"><img id="preview-image" src="./assets/images/notebook.webp" width="1140" height="784" loading="lazy" alt="错题卡片展示题目摘要、难度星级与知识点，并支持多维度筛选"></button>
+            <div class="svg-demo-player" id="svg-demo-player" hidden>
+              <div class="svg-demo-stage">
+                <iframe id="svg-demo-frame" title="六边形染色题 SVG 动画讲解演示" sandbox="allow-same-origin"></iframe>
+                <button type="button" class="svg-demo-overlay" id="svg-demo-overlay" aria-label="播放动画与语音讲解">
+                  <span class="svg-demo-play-circle"><svg class="icon"><use href="#i-play"/></svg></span>
+                  <span>点击播放动画与真人语音讲解</span>
+                </button>
+                <span class="svg-demo-voice-badge" id="svg-demo-voice-badge" hidden>正在语音讲解，画面等待中…</span>
+              </div>
+              <div class="svg-demo-controls">
+                <button type="button" class="svg-demo-btn" id="svg-demo-play" aria-label="播放或暂停">播放</button>
+                <button type="button" class="svg-demo-btn" id="svg-demo-replay" aria-label="重新播放">重播</button>
+                <input type="range" class="svg-demo-seek" id="svg-demo-seek" min="0" max="25" step="0.1" value="0" aria-label="动画进度">
+                <span class="svg-demo-time" id="svg-demo-time">0:00 / 0:25</span>
+                <button type="button" class="svg-demo-btn" id="svg-demo-mute" aria-pressed="false" aria-label="切换语音讲解">语音：开</button>
+                <button type="button" class="svg-demo-btn" id="svg-demo-rate" aria-label="切换语速">1×</button>
+              </div>
+            </div>
           </div>
-          <div class="preview-caption" aria-live="polite"><p id="preview-description">按知识点、年级、掌握情况和 A/B 卷筛选，把需要复习的题目快速找出来。</p><span>实际应用截图 · 浅色模式</span></div>
+          <div class="preview-caption" aria-live="polite"><p id="preview-description">按知识点、年级、掌握情况和 A/B 卷筛选，把需要复习的题目快速找出来。</p><span id="preview-badge">实际应用截图 · 随主题切换</span></div>
           <noscript><p class="noscript-notice">更多真实界面：<a href="./assets/images/svg-animation.webp">动画讲解</a> · <a href="./assets/images/mastery-history.webp">掌握跟踪</a> · <a href="./assets/images/exam-print.webp">组卷打印</a> · <a href="./assets/images/error-stats.webp">学习统计</a></p></noscript>
         </div>
       </section>

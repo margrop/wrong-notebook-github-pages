@@ -35,7 +35,264 @@ const screenshots = isEnglish ? {
 const previewTabs = [...document.querySelectorAll("[data-preview]")];
 let currentPreview = "notebook";
 const previewImage = document.getElementById("preview-image");
+const previewImageButton = document.getElementById("preview-image-button");
 const previewPanel = document.getElementById("preview-panel");
+const previewBadge = document.getElementById("preview-badge");
+const expandPreviewBtn = document.getElementById("expand-preview");
+const svgDemoPlayer = document.getElementById("svg-demo-player");
+
+// 交互式 SVG 动画 + 云端 TTS 演示播放器（仅在「动画讲解」Tab 激活时按需加载）
+const demoText = isEnglish
+  ? {
+    play: "Play",
+    pause: "Pause",
+    voiceOn: "Voice: On",
+    voiceOff: "Voice: Off",
+    badgeLive: "Live interactive demo · Cloud TTS",
+    badgeShot: "Running app · English demo data",
+  }
+  : {
+    play: "播放",
+    pause: "暂停",
+    voiceOn: "语音：开",
+    voiceOff: "语音：关",
+    badgeLive: "真实交互演示 · 含云端真人语音",
+    badgeShot: "实际应用截图 · 随主题切换",
+  };
+
+const svgDemo = (() => {
+  if (!svgDemoPlayer) return null;
+  const frame = document.getElementById("svg-demo-frame");
+  const overlay = document.getElementById("svg-demo-overlay");
+  const voiceBadge = document.getElementById("svg-demo-voice-badge");
+  const playBtn = document.getElementById("svg-demo-play");
+  const replayBtn = document.getElementById("svg-demo-replay");
+  const seekInput = document.getElementById("svg-demo-seek");
+  const timeEl = document.getElementById("svg-demo-time");
+  const muteBtn = document.getElementById("svg-demo-mute");
+  const rateBtn = document.getElementById("svg-demo-rate");
+
+  const RATES = [1, 1.25, 1.5];
+  let rateIdx = 0;
+  let loaded = false;
+  let loading = false;
+  let duration = 25;
+  let segments = [];
+  let svgEl = null;
+  let playing = false;
+  let holding = false;
+  let muted = false;
+  let spokenIdx = -1;
+  let currentAudio = null;
+  let audioSpeaking = false;
+  let rafId = 0;
+
+  function fmt(s) {
+    const t = Math.max(0, Math.floor(s));
+    return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+  }
+
+  function updateUI(t) {
+    const clamped = Math.max(0, Math.min(duration, t));
+    seekInput.value = clamped.toFixed(1);
+    timeEl.textContent = `${fmt(clamped)} / ${fmt(duration)}`;
+    playBtn.textContent = playing ? demoText.pause : demoText.play;
+    voiceBadge.hidden = !(holding || (!playing && audioSpeaking));
+  }
+
+  function stopAudio() {
+    if (currentAudio) {
+      currentAudio.onended = null;
+      currentAudio.onerror = null;
+      currentAudio.pause();
+      currentAudio = null;
+    }
+    audioSpeaking = false;
+    holding = false;
+    voiceBadge.hidden = true;
+  }
+
+  function segIndexAt(t) {
+    let idx = -1;
+    for (let i = 0; i < segments.length; i += 1) {
+      if (t + 0.05 >= segments[i].begin) idx = i;
+    }
+    return idx;
+  }
+
+  function speakSegment(idx) {
+    if (muted || idx < 0 || idx >= segments.length) return;
+    const seg = segments[idx];
+    if (!seg.audio) return;
+    stopAudio();
+    const url = new URL(`demo/${seg.audio}`, siteScriptUrl).href;
+    const audio = new Audio(url);
+    audio.playbackRate = RATES[rateIdx];
+    currentAudio = audio;
+    audioSpeaking = true;
+    const finish = () => {
+      if (currentAudio !== audio) return;
+      audioSpeaking = false;
+      if (holding && playing && svgEl) {
+        holding = false;
+        svgEl.unpauseAnimations();
+        // 越过阻塞点后，立即触发下一段语音
+        const nextIdx = segIndexAt(svgEl.getCurrentTime() + 0.12);
+        if (nextIdx > spokenIdx && nextIdx < segments.length) {
+          spokenIdx = nextIdx;
+          speakSegment(nextIdx);
+        }
+      }
+      updateUI(svgEl ? svgEl.getCurrentTime() : 0);
+    };
+    audio.onended = finish;
+    audio.onerror = finish;
+    audio.play().catch(finish);
+  }
+
+  function tick() {
+    if (!playing || !svgEl) return;
+    const t = svgEl.getCurrentTime();
+    const curIdx = segIndexAt(t);
+
+    // 到达下一步开始前：若当前段语音仍在播放，暂停画面等待语音读完
+    const nextSeg = segments[spokenIdx + 1];
+    if (!muted && audioSpeaking && nextSeg && t >= nextSeg.begin - 0.08 && !holding) {
+      holding = true;
+      svgEl.pauseAnimations();
+      updateUI(t);
+      rafId = requestAnimationFrame(tick);
+      return;
+    }
+
+    if (!holding && curIdx > spokenIdx) {
+      spokenIdx = curIdx;
+      speakSegment(curIdx);
+    }
+
+    if (t >= duration) {
+      svgEl.setCurrentTime(duration);
+      svgEl.pauseAnimations();
+      playing = false;
+      cancelAnimationFrame(rafId);
+      // 播到终点时如果最后一段还没播，补播最后一段
+      if (segments.length > 0 && spokenIdx < segments.length - 1) {
+        spokenIdx = segments.length - 1;
+        speakSegment(spokenIdx);
+      }
+      updateUI(duration);
+      return;
+    }
+
+    updateUI(t);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function pause() {
+    playing = false;
+    cancelAnimationFrame(rafId);
+    stopAudio();
+    if (svgEl) svgEl.pauseAnimations();
+    updateUI(svgEl ? svgEl.getCurrentTime() : 0);
+  }
+
+  function seek(t) {
+    stopAudio();
+    if (svgEl) svgEl.setCurrentTime(t);
+    spokenIdx = segIndexAt(t) - 1;
+    updateUI(t);
+    if (playing && svgEl) {
+      svgEl.unpauseAnimations();
+      const idx = segIndexAt(t);
+      if (idx >= 0) {
+        spokenIdx = idx;
+        speakSegment(idx);
+      }
+    }
+  }
+
+  function play() {
+    if (!svgEl) return;
+    overlay.hidden = true;
+    if (svgEl.getCurrentTime() >= duration - 0.05) {
+      svgEl.setCurrentTime(0);
+      spokenIdx = -1;
+    }
+    playing = true;
+    holding = false;
+    svgEl.unpauseAnimations();
+    const idx = segIndexAt(svgEl.getCurrentTime());
+    if (idx > spokenIdx) {
+      spokenIdx = idx;
+      speakSegment(idx);
+    }
+    updateUI(svgEl.getCurrentTime());
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  async function ensureLoaded() {
+    if (loaded || loading) return;
+    loading = true;
+    try {
+      const metaUrl = new URL("demo/narration.json", siteScriptUrl).href;
+      const meta = await fetch(metaUrl).then((r) => r.json());
+      const pack = isEnglish ? meta.en : meta.zh;
+      duration = meta.duration || 25;
+      segments = pack.segments || [];
+      seekInput.max = String(duration);
+      frame.onload = () => {
+        try {
+          svgEl = frame.contentDocument && frame.contentDocument.querySelector("svg");
+          if (svgEl) {
+            svgEl.pauseAnimations();
+            svgEl.setCurrentTime(0);
+          }
+        } catch {
+          svgEl = null;
+        }
+        loaded = true;
+        loading = false;
+        updateUI(0);
+      };
+      frame.src = new URL(`demo/${pack.svg}`, siteScriptUrl).href;
+    } catch {
+      loading = false;
+    }
+  }
+
+  overlay.addEventListener("click", () => {
+    if (loaded) play();
+    else ensureLoaded().then(() => { if (svgEl) play(); });
+  });
+  playBtn.addEventListener("click", () => (playing ? pause() : play()));
+  replayBtn.addEventListener("click", () => {
+    overlay.hidden = true;
+    stopAudio();
+    if (svgEl) svgEl.setCurrentTime(0);
+    spokenIdx = -1;
+    play();
+  });
+  seekInput.addEventListener("input", () => seek(Number(seekInput.value)));
+  muteBtn.addEventListener("click", () => {
+    muted = !muted;
+    muteBtn.setAttribute("aria-pressed", String(muted));
+    muteBtn.textContent = muted ? demoText.voiceOff : demoText.voiceOn;
+    if (muted) {
+      const wasHolding = holding;
+      stopAudio();
+      if (wasHolding && playing && svgEl) svgEl.unpauseAnimations();
+    }
+  });
+  rateBtn.addEventListener("click", () => {
+    rateIdx = (rateIdx + 1) % RATES.length;
+    const r = RATES[rateIdx];
+    rateBtn.textContent = `${r}×`;
+    if (currentAudio) currentAudio.playbackRate = r;
+  });
+
+  return { ensureLoaded, pause };
+})();
 
 function selectPreview(key, moveFocus = false) {
   const item = screenshots[key];
@@ -47,11 +304,23 @@ function selectPreview(key, moveFocus = false) {
     tab.tabIndex = selected ? 0 : -1;
     if (selected && moveFocus) tab.focus();
   }
-  previewImage.src = getImageUrl(key);
-  previewImage.alt = item.alt;
+  const isLiveSvg = key === "svg-animation" && Boolean(svgDemo);
+  if (svgDemoPlayer && previewImageButton) {
+    svgDemoPlayer.hidden = !isLiveSvg;
+    previewImageButton.hidden = isLiveSvg;
+  }
+  if (expandPreviewBtn) expandPreviewBtn.hidden = isLiveSvg;
+  if (previewBadge) previewBadge.textContent = isLiveSvg ? demoText.badgeLive : demoText.badgeShot;
+  if (isLiveSvg) {
+    svgDemo.ensureLoaded();
+  } else {
+    if (svgDemo) svgDemo.pause();
+    previewImage.src = getImageUrl(key);
+    previewImage.alt = item.alt;
+  }
   document.getElementById("preview-window-title").textContent = item.title;
   document.getElementById("preview-description").textContent = item.description;
-  document.getElementById("preview-image-button").setAttribute("aria-label", text.enlarge(item.title));
+  previewImageButton.setAttribute("aria-label", text.enlarge(item.title));
   previewPanel.setAttribute("aria-labelledby", `tab-${key}`);
 }
 

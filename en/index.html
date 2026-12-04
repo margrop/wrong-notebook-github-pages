@@ -165,8 +165,26 @@
           <div class="preview-panel" id="preview-panel" role="tabpanel" aria-labelledby="tab-notebook" tabindex="0">
             <div class="preview-toolbar"><span class="window-dots"><i></i><i></i><i></i></span><span id="preview-window-title">My notebook</span><button type="button" class="preview-expand" id="expand-preview" aria-label="Enlarge the current screenshot"><svg class="icon small"><use href="#i-expand"/></svg><span>Enlarge</span></button></div>
             <button class="image-button preview-image-button" id="preview-image-button" type="button" aria-label="Enlarge screenshot: My notebook"><img id="preview-image" src="../assets/images/en/notebook.webp" width="1140" height="712" loading="lazy" alt="English question cards with summaries, difficulty stars, English knowledge points and filters"></button>
+            <div class="svg-demo-player" id="svg-demo-player" hidden>
+              <div class="svg-demo-stage">
+                <iframe id="svg-demo-frame" title="Interactive SVG animation explanation demo" sandbox="allow-same-origin"></iframe>
+                <button type="button" class="svg-demo-overlay" id="svg-demo-overlay" aria-label="Play animation and voice explanation">
+                  <span class="svg-demo-play-circle"><svg class="icon"><use href="#i-play"/></svg></span>
+                  <span>Play live SVG animation with AI voice</span>
+                </button>
+                <span class="svg-demo-voice-badge" id="svg-demo-voice-badge" hidden>Speaking step… waiting for voice</span>
+              </div>
+              <div class="svg-demo-controls">
+                <button type="button" class="svg-demo-btn" id="svg-demo-play" aria-label="Play or pause">Play</button>
+                <button type="button" class="svg-demo-btn" id="svg-demo-replay" aria-label="Replay">Replay</button>
+                <input type="range" class="svg-demo-seek" id="svg-demo-seek" min="0" max="25" step="0.1" value="0" aria-label="Animation progress">
+                <span class="svg-demo-time" id="svg-demo-time">0:00 / 0:25</span>
+                <button type="button" class="svg-demo-btn" id="svg-demo-mute" aria-pressed="false" aria-label="Toggle voice">Voice: On</button>
+                <button type="button" class="svg-demo-btn" id="svg-demo-rate" aria-label="Playback speed">1×</button>
+              </div>
+            </div>
           </div>
-          <div class="preview-caption" aria-live="polite"><p id="preview-description">Filter by knowledge point, grade, mastery and A/B paper to quickly find the questions you need to review.</p><span>Running app · English demo data</span></div>
+          <div class="preview-caption" aria-live="polite"><p id="preview-description">Filter by knowledge point, grade, mastery and A/B paper to quickly find the questions you need to review.</p><span id="preview-badge">Running app · English demo data</span></div>
           <noscript><p class="noscript-notice">More screenshots: <a href="../assets/images/en/svg-animation.webp">Animations</a> · <a href="../assets/images/en/mastery-history.webp">Mastery</a> · <a href="../assets/images/en/exam-print.webp">Exams</a> · <a href="../assets/images/en/error-stats.webp">Statistics</a></p></noscript>
         </div>
       </section>

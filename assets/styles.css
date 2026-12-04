@@ -212,6 +212,22 @@ h1 { font-size: clamp(36px, 4.15vw, 59px); font-weight: 780; line-height: 1.4; l
 .preview-expand .icon { width: 12px; height: 12px; }
 #preview-image { width: 100%; height: auto; aspect-ratio: 1140 / 784; object-fit: contain; background: #f7f8fb; }
 .preview-image-button { cursor: zoom-in; }
+.preview-image-button[hidden], .svg-demo-player[hidden] { display: none; }
+.svg-demo-player { background: #ffffff; }
+.svg-demo-stage { position: relative; width: 100%; aspect-ratio: 800 / 500; background: #ffffff; overflow: hidden; }
+.svg-demo-stage iframe { display: block; width: 100%; height: 100%; border: 0; }
+.svg-demo-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; border: 0; background: rgb(15 23 42 / 34%); color: #ffffff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; backdrop-filter: blur(2px); transition: background .2s ease; }
+.svg-demo-overlay:hover { background: rgb(15 23 42 / 46%); }
+.svg-demo-overlay[hidden] { display: none; }
+.svg-demo-play-circle { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 999px; background: #6d4aff; color: #ffffff; box-shadow: 0 12px 28px rgb(109 74 255 / 42%); }
+.svg-demo-play-circle .icon { width: 26px; height: 26px; }
+.svg-demo-voice-badge { position: absolute; right: 14px; top: 14px; padding: 5px 11px; border-radius: 999px; background: rgb(15 23 42 / 78%); color: #ffffff; font-size: 12px; font-weight: 500; pointer-events: none; }
+.svg-demo-voice-badge[hidden] { display: none; }
+.svg-demo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 12px 16px; border-top: 1px solid #e5e7eb; background: #f8f9fc; }
+.svg-demo-btn { padding: 6px 12px; border: 1px solid #d7dce5; border-radius: 8px; background: #ffffff; color: #2b2538; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: border-color .15s, color .15s, background .15s; }
+.svg-demo-btn:hover { border-color: #6d4aff; color: #6d4aff; }
+.svg-demo-seek { flex: 1 1 180px; min-width: 120px; accent-color: #6d4aff; cursor: pointer; }
+.svg-demo-time { font-size: 12px; font-variant-numeric: tabular-nums; color: #6f6680; white-space: nowrap; }
 .preview-caption { display: flex; max-width: 1060px; margin: 20px auto 0; justify-content: space-between; gap: 22px; align-items: center; }
 .preview-caption p { color: #b0a7bc; font-size: 11px; }
 .preview-caption span { color: #a397b2; font-size: 9px; white-space: nowrap; }
