@@ -2,8 +2,15 @@
 
 // 英文页面与中文页面共用本脚本，按 <html lang> 选择界面文字。
 const isEnglish = document.documentElement.lang.startsWith("en");
-// 英文页使用 images/en/ 下的英文界面与英文演示内容截图
-const imageDir = isEnglish ? "en/" : "";
+// 英文页使用 images/en/ 下的英文界面截图；中文页随浅色/深色主题自动切换 images/ 与 images/dark/
+const siteScriptUrl = document.querySelector('script[src$="site.js"]').src;
+function getImageDir() {
+  if (isEnglish) return "en/";
+  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark/" : "";
+}
+function getImageUrl(key) {
+  return new URL(`images/${getImageDir()}${key}.webp`, siteScriptUrl).href;
+}
 const text = isEnglish
   ? { enlarge: (title) => `Enlarge screenshot: ${title}`, copied: "Command copied. Paste it into your terminal.", copyManually: "Press Ctrl+C / ⌘C to copy the selected command" }
   : { enlarge: (title) => `放大${title}截图`, copied: "命令已复制，可粘贴到终端运行", copyManually: "请按 Ctrl+C / ⌘C 复制已选中的命令" };
@@ -40,7 +47,7 @@ function selectPreview(key, moveFocus = false) {
     tab.tabIndex = selected ? 0 : -1;
     if (selected && moveFocus) tab.focus();
   }
-  previewImage.src = new URL(`images/${imageDir}${key}.webp`, document.querySelector('script[src$="site.js"]').src).href;
+  previewImage.src = getImageUrl(key);
   previewImage.alt = item.alt;
   document.getElementById("preview-window-title").textContent = item.title;
   document.getElementById("preview-description").textContent = item.description;
@@ -71,16 +78,34 @@ bindTabKeys(previewTabs, (tab) => selectPreview(tab.dataset.preview));
 const dialog = document.getElementById("image-dialog");
 const dialogImage = document.getElementById("dialog-image");
 
+let currentDialogKey = null;
 function showImage(key) {
   const item = screenshots[key];
   if (!item) return;
-  dialogImage.src = new URL(`images/${imageDir}${key}.webp`, document.querySelector('script[src$="site.js"]').src).href;
+  currentDialogKey = key;
+  dialogImage.src = getImageUrl(key);
   dialogImage.alt = item.alt;
   document.getElementById("dialog-title").textContent = item.title;
   document.getElementById("dialog-description").textContent = item.description;
   dialog.showModal();
   document.body.classList.add("dialog-open");
 }
+
+function syncThemeScreenshots() {
+  if (isEnglish) return;
+  document.querySelectorAll("[data-image]").forEach((button) => {
+    const img = button.querySelector("img");
+    if (img && button.dataset.image) img.src = getImageUrl(button.dataset.image);
+  });
+  if (previewImage) previewImage.src = getImageUrl(currentPreview);
+  if (dialog.open && currentDialogKey) dialogImage.src = getImageUrl(currentDialogKey);
+}
+
+syncThemeScreenshots();
+new MutationObserver(syncThemeScreenshots).observe(document.documentElement, {
+  attributes: true,
+  attributeFilter: ["data-theme"],
+});
 
 document.querySelectorAll("[data-image]").forEach((button) => button.addEventListener("click", () => showImage(button.dataset.image)));
 document.getElementById("expand-preview").addEventListener("click", () => showImage(currentPreview));

@@ -1,10 +1,10 @@
 # 素材来源
 
-官网根据 `../wrong-notebook` 当前 `main` 分支制作；配图于 2026-10-22 随原项目 `doc/screenshots/` 更新。英文版使用英文演示题目重新截图，包含英文解析、知识点、动画文字、作答记录和试卷。
+官网根据 `../wrong-notebook` 当前 `main` 分支制作；中文配图于 2026-12-04 随原项目 `doc/screenshots/`（浅色）与 `doc/screenshots/dark/`（深色）同步更新，支持随官网浅色/深色主题自动切换。英文版使用英文演示题目截图，包含英文解析、知识点、动画文字、作答记录和试卷。
 
 ## 真实应用截图
 
-中文页素材来源为原项目 `doc/screenshots/` 的对应 PNG，英文页（`assets/images/en/`）来源为 `doc/screenshots/en/` 的同名英文 PNG。均为浅色模式，不包含实例访问地址或登录凭据。中文截图的用户名替换为「学生」；英文截图使用独立的 `Student` 演示用户，题目、练习历史、统计和掌握估计均为演示数据。官网用 `cwebp -q 88` 转换为 WebP，保持画面内容与尺寸。
+中文页浅色素材来源为原项目 `doc/screenshots/` 的对应 PNG，深色素材（`assets/images/dark/`）来源为 `doc/screenshots/dark/` 的同名深色 PNG；英文页（`assets/images/en/`）来源为 `doc/screenshots/en/` 的同名英文 PNG。均不包含实例访问地址或登录凭据。中文截图的用户名替换为「学生」；英文截图使用独立的 `Student` 演示用户，题目、练习历史、统计和掌握估计均为演示数据。官网用 `cwebp -q 88` 转换为 WebP，保持画面内容与尺寸。
 
 英文内容素材见原项目 `doc/screenshots/en/demo-questions.json` 与 `hexagon-coloring.svg`。英文标签用于演示；应用自带的知识点库仍遵循中国 K-12 课程体系。
 
