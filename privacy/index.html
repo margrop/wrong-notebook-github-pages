@@ -6,16 +6,17 @@
     <meta name="color-scheme" content="light dark">
     <meta name="darkreader-lock">
     <meta name="theme-color" content="#f7f7f2">
-    <meta name="description" content="AI错题本的隐私政策：实例保存哪些数据、何时发送给第三方 AI 服务商、如何授权与撤回、删除账号与数据，以及官网的访问统计。">
+    <meta name="description" content="小马AI错题本的隐私政策：实例保存哪些数据、何时发送给第三方 AI 服务商、如何授权与撤回、删除账号与数据，以及官网的访问统计。">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="zh_CN">
-    <meta property="og:title" content="隐私政策 · AI错题本">
-    <meta property="og:description" content="AI错题本的隐私政策：实例保存哪些数据、何时发送给第三方 AI 服务商、如何授权与撤回、删除账号与数据，以及官网的访问统计。">
+    <meta property="og:title" content="隐私政策 · 小马AI错题本">
+    <meta property="og:description" content="小马AI错题本的隐私政策：实例保存哪些数据、何时发送给第三方 AI 服务商、如何授权与撤回、删除账号与数据，以及官网的访问统计。">
     <meta property="og:image" content="../assets/images/social-preview.png">
-    <meta property="og:image:alt" content="AI错题本：让每一道错题，成为进步的起点，配有真实错题管理界面">
+    <meta property="og:image:alt" content="小马AI错题本：让每一道错题，成为进步的起点，配有真实错题管理界面">
     <meta name="twitter:card" content="summary_large_image">
-    <title>隐私政策 · AI错题本</title>
+    <title>隐私政策 · 小马AI错题本</title>
     <!-- deployment-metadata -->
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/app-icon.svg">
     <link rel="icon" type="image/png" href="../assets/icons/app-icon.png">
     <link rel="apple-touch-icon" href="../assets/icons/app-icon.png">
     <script>(function(){var p=null;try{p=localStorage.getItem("wn-site-theme")}catch(e){}if(p!=="light"&&p!=="dark")p="system";var r=document.documentElement,d=p==="dark"||(p==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);r.setAttribute("data-theme-preference",p);r.setAttribute("data-theme",d?"dark":"light")})();</script>
@@ -52,9 +53,9 @@
 
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="../" aria-label="AI错题本首页">
+        <a class="brand" href="../" aria-label="小马AI错题本首页">
           <img src="../assets/icons/app-icon.png" alt="" width="38" height="38">
-          <span>AI错题本<small>SMART WRONG NOTEBOOK</small></span>
+          <span>小马AI错题本<small>PONY AI WRONG NOTEBOOK</small></span>
         </a>
         <nav class="desktop-nav" aria-label="主导航">
           <a href="../#features">功能亮点</a><a href="../#preview">界面预览</a><a href="../#deploy">开始使用</a><a href="../download/">下载</a><a href="https://wrong-notebook-demo.margrop.net" target="_blank" rel="noopener noreferrer">在线演示</a><a href="../#faq">常见问题</a>
@@ -73,7 +74,7 @@
         <div class="container legal-container">
           <p class="eyebrow">PRIVACY</p>
           <h1 id="privacy-title">隐私政策</h1>
-          <p class="legal-meta">更新日期：2026 年 11 月 22 日</p>
+          <p class="legal-meta">更新日期：2026 年 11 月 5 日</p>
           <div class="legal-body">
             <h2>适用范围与存储</h2>
             <p>wrong-notebook 是可自托管的错题本软件。桌面版在本机运行服务端；Docker、npm、飞牛OS 和源码部署的数据由相应实例的运营者管理；安卓客户端连接用户指定的实例。请按实际部署方式了解谁可以访问该实例的数据。</p>
@@ -84,10 +85,10 @@
             <ul><li><strong>外发</strong>：管理员在初始化或安装向导中同意<a href="https://github.com/margrop/wrong-notebook/blob/main/doc/EULA.md" target="_blank" rel="noopener noreferrer">使用协议</a>后默认开启，存量实例升级后默认关闭。实例约每 6 小时向错题本收集服务（<code>https://wrong-notebook-telemetry.margrop.net</code>，托管在 Vercel，<a href="https://github.com/margrop/wrong-notebook-telemetry" target="_blank" rel="noopener noreferrer">源码公开</a>）发送一批数据，只包含应用版本、部署形态（如 Docker、飞牛OS）、事件名称及枚举维度（如页面类别、是否成功、所用 AI 服务商、耗时区间、数量区间）、错误类别与 16 位错误指纹。<strong>不包含</strong>用户或实例标识、IP、邮箱、Cookie、题目内容、OCR 文本、AI 对话、错误原文、堆栈或页面路径。收集服务只按天保存聚合计数，约 400 天后删除，数据仅维护者可见；其应用代码不保存 IP，但托管平台的访问日志会按平台策略短期保留请求来源地址。</li><li><strong>本地记录</strong>（默认关闭）：功能使用统计与脱敏后的错误详情（错误消息、堆栈、去掉 ID 的页面路径、浏览器大类）只保存在本实例数据库，按保留天数（默认 30 天）自动删除，永不外发。</li><li><strong>错误回报</strong>：只在外发或本地记录开启时生效。</li></ul>
             <p>管理员可在「设置 → 用户管理 → 隐私与遥测」随时关闭外发、查看本实例收集了什么、立即清空，或改为指向自建的收集服务；环境变量 <code>TELEMETRY_DISABLED=true</code> 强制关闭全部遥测。遥测数据不进入数据备份。</p>
             <h2>第三方服务</h2>
-            <ul><li>使用 AI 识别、解答、生成练习、动画等功能时，会将任务所需的题目、图片、答案或提示词发送给管理员配置的 AI 服务商及接口。每个账号首次使用前会看到「AI 数据授权」说明，列出发送的数据和当前服务商，<strong>同意后才会发送</strong>；不同意时 AI 功能不可用（掌握程度改按规则估算），其他功能照常使用。授权可随时在「设置 → 账户」中撤回，撤回不影响已发送给服务商的数据。</li><li>使用云端语音时，讲解文字会发送给所配置的语音服务商；浏览器语音使用浏览器提供的能力，其处理方式取决于浏览器和所选声音。</li><li>主动登录 MiniMax Code 后，登录、令牌刷新与 AI 请求会连接 MiniMax 服务；自动签到功能也会定期向 MiniMax 发送该账号的签到请求。不使用该集成时无需连接账号，可在设置中退出登录。</li><li>打开下载、文档、社区或作者链接时，浏览器会访问对应网站。官网和安装包由 GitHub Pages、GitHub Releases 等服务托管，这些网站按各自政策处理访问请求。官网使用 51.la 和 Google Analytics 统计访问量；应用本身不包含这些统计代码。</li><li>下载页的自动线路会调用 <a href="https://ipwho.is/" target="_blank" rel="noopener noreferrer">ipwho.is</a>（失败时使用 <a href="https://ipinfo.io/" target="_blank" rel="noopener noreferrer">ipinfo.io</a>）识别国家/地区，请求会包含访问者 IP；中国大陆还会探测 ghfast.top、gh-proxy.net 和 gs.llkk.cc。官网只在当前浏览器会话中缓存国家代码，手动线路选择保存在浏览器本地，不向官网服务器保存 IP；也可以手动选择 GitHub 原版或任一第三方线路。</li><li>如果启用 Windows 的 SignPath 签名，CI 仅提交安装包及构建来源信息，不提交运行实例的用户数据库、题目或凭据。</li></ul>
+            <ul><li>使用 AI 识别、解答、生成练习、动画等功能时，会将任务所需的题目、图片、答案或提示词发送给管理员配置的 AI 服务商及接口。每个账号首次使用前会看到「AI 数据授权」说明，列出发送的数据和当前服务商，<strong>同意后才会发送</strong>；不同意时 AI 功能不可用（掌握程度改按规则估算），其他功能照常使用。授权可随时在「设置 → 账户」中撤回，撤回不影响已发送给服务商的数据。</li><li>使用云端语音时，讲解文字会发送给所配置的语音服务商；浏览器语音使用浏览器提供的能力，其处理方式取决于浏览器和所选声音。</li><li>主动登录 MiniMax Code 后，登录、令牌刷新与 AI 请求会连接 MiniMax 服务；自动签到功能也会定期向 MiniMax 发送该账号的签到请求。不使用该集成时无需连接账号，可在设置中退出登录。</li><li>打开下载、文档、社区或作者链接时，浏览器会访问对应网站。官网和安装包由 GitHub Pages、GitHub Releases 等服务托管，这些网站按各自政策处理访问请求。官网使用 51.la 和 Google Analytics 统计访问量；应用本身不包含这些统计代码。</li><li>如果启用 Windows 的 SignPath 签名，CI 仅提交安装包及构建来源信息，不提交运行实例的用户数据库、题目或凭据。</li></ul>
             <p>第三方对请求的保存、使用和处理以所选服务的条款为准。常见服务的隐私说明：<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google</a>、<a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noopener noreferrer">OpenAI</a>、<a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer">Anthropic</a>、<a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft</a>、<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub</a>；其他 AI 渠道及自定义接口请参阅对应服务商的隐私政策。<a href="https://about.signpath.io/privacy-policy" target="_blank" rel="noopener noreferrer">SignPath 隐私政策</a>适用于代码签名申请与服务。</p>
             <h2>数据管理与联系</h2>
-            <p>用户可在实例中删除题目和学习记录、导出个人数据，普通用户还可在「设置 → 危险」中输入密码注销账号，账号及名下全部数据随之永久删除（管理员账号不能自助注销）；实例管理员负责账号、数据库、上传文件、日志及备份的保管和清理。卸载桌面版不会自动删除数据目录；安卓单机版卸载会删除其私有数据目录。删除实例中的数据不等于删除已导出的备份或第三方已收到的请求，应分别向相应运营者处理。</p>
+            <p>用户可在实例中删除题目和学习记录、导出个人数据，管理员还可在「设置 → 危险」中输入密码注销账号，账号及名下全部数据随之永久删除；学生账号不能自助注销，由管理员删除；实例管理员负责账号、数据库、上传文件、日志及备份的保管和清理。卸载桌面版不会自动删除数据目录；安卓单机版卸载会删除其私有数据目录。删除实例中的数据不等于删除已导出的备份或第三方已收到的请求，应分别向相应运营者处理。</p>
             <p>使用共享演示站时，不应录入个人学习资料。自托管实例的隐私请求请联系该实例管理员。软件本身的问题可通过项目 <a href="https://github.com/margrop/wrong-notebook/issues" target="_blank" rel="noopener noreferrer">Issues</a> 联系维护者；涉及密钥、账号或漏洞的内容请使用<a href="https://github.com/margrop/wrong-notebook/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">安全报告渠道</a>，不要公开个人资料或凭据。</p>
           </div>
           <p class="legal-meta">本页与项目仓库中的 <a href="https://github.com/margrop/wrong-notebook/blob/main/doc/PRIVACY.md" target="_blank" rel="noopener noreferrer">doc/PRIVACY.md</a> 内容一致。</p>
@@ -95,6 +96,6 @@
       </section>
     </main>
 
-    <footer class="site-footer container"><div class="footer-top"><a class="brand" href="../"><img src="../assets/icons/app-icon.png" alt="" width="36" height="36"><span>AI错题本<small>把错题，变成成长的线索。</small></span></a><nav aria-label="页脚导航"><a href="https://github.com/margrop/wrong-notebook" target="_blank" rel="noopener noreferrer">项目源码 <svg class="icon small"><use href="#i-arrow-up"/></svg></a><a href="https://github.com/margrop/wrong-notebook/wiki" target="_blank" rel="noopener noreferrer">使用文档 <svg class="icon small"><use href="#i-arrow-up"/></svg></a><a href="https://github.com/margrop/wrong-notebook/issues" target="_blank" rel="noopener noreferrer">反馈建议 <svg class="icon small"><use href="#i-arrow-up"/></svg></a><a href="../en/privacy/" hreflang="en" lang="en">English</a><a href="https://github.com/margrop/wrong-notebook/blob/main/doc/CODE_SIGNING.md" target="_blank" rel="noopener noreferrer">签名政策（Code signing policy）</a><a href="./" aria-current="page">隐私说明</a></nav></div><div class="footer-bottom"><p>用理解代替誊抄，用练习积累进步。</p><p>由 <a href="https://github.com/margrop" target="_blank" rel="noopener noreferrer">margrop</a> 维护 · 基于 <a href="https://github.com/wttwins/wrong-notebook" target="_blank" rel="noopener noreferrer">wttwins/wrong-notebook</a> 扩展 · <a href="https://github.com/margrop/wrong-notebook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT 许可证</a></p></div></footer>
+    <footer class="site-footer container"><div class="footer-top"><a class="brand" href="../"><img src="../assets/icons/app-icon.png" alt="" width="36" height="36"><span>小马AI错题本<small>把错题，变成成长的线索。</small></span></a><nav aria-label="页脚导航"><a href="https://github.com/margrop/wrong-notebook" target="_blank" rel="noopener noreferrer">项目源码 <svg class="icon small"><use href="#i-arrow-up"/></svg></a><a href="https://github.com/margrop/wrong-notebook/wiki" target="_blank" rel="noopener noreferrer">使用文档 <svg class="icon small"><use href="#i-arrow-up"/></svg></a><a href="https://github.com/margrop/wrong-notebook/issues" target="_blank" rel="noopener noreferrer">反馈建议 <svg class="icon small"><use href="#i-arrow-up"/></svg></a><a href="../en/privacy/" hreflang="en" lang="en">English</a><a href="https://github.com/margrop/wrong-notebook/blob/main/doc/CODE_SIGNING.md" target="_blank" rel="noopener noreferrer">签名政策（Code signing policy）</a><a href="./" aria-current="page">隐私说明</a></nav></div><div class="footer-bottom"><p>用理解代替誊抄，用练习积累进步。</p><p>由 <a href="https://github.com/margrop" target="_blank" rel="noopener noreferrer">margrop</a> 维护 · 基于 <a href="https://github.com/wttwins/wrong-notebook" target="_blank" rel="noopener noreferrer">wttwins/wrong-notebook</a> 扩展 · <a href="https://github.com/margrop/wrong-notebook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT 许可证</a></p></div></footer>
   </body>
 </html>
