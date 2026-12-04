@@ -1,4 +1,4 @@
-# 智能错题本 · 项目官网
+# 小马AI错题本 (Pony AI Wrong Notebook) · 项目官网
 
 用于介绍和宣传 [margrop/wrong-notebook](https://github.com/margrop/wrong-notebook) 的官方网站，提供简体中文（首页）和英文（`en/`）两个版本，并各有一个下载页（`download/`、`en/download/`）和隐私政策页（`privacy/`、`en/privacy/`）。基于相邻 `../wrong-notebook` 项目的现有功能与真实截图制作。
 
