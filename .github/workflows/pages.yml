@@ -64,3 +64,32 @@ jobs:
       - name: 发布官网
         id: deployment
         uses: actions/deploy-pages@v4
+
+  deploy-cloudflare:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    concurrency:
+      group: cloudflare-pages-production
+      cancel-in-progress: false
+    steps:
+      - name: 获取官网源码
+        uses: actions/checkout@v4
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: 生成 www.ponynote.com 静态站点
+        env:
+          SITE_URL: https://www.ponynote.com
+        run: python3 scripts/build.py
+      - name: 检查资源与站内链接
+        run: python3 scripts/check_site.py dist
+      - name: 同步发布到 Cloudflare Pages (www.ponynote.com)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=ponynote-website --branch=main
