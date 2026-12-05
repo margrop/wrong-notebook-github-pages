@@ -88,41 +88,41 @@
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="0s" dur="0.4s" fill="freeze"/>
     <animate attributeName="opacity" from="1" to="0" begin="4.8s" dur="0.2s" fill="freeze"/>
-    <text x="580" y="155" text-anchor="middle" font-size="22" font-weight="700" fill="#1e88e5">先观察相邻关系</text>
-    <text x="580" y="191" text-anchor="middle" font-size="20" fill="#455a64">相邻Region共用一条边</text>
-    <text x="580" y="225" text-anchor="middle" font-size="20" fill="#455a64">再开始分类计数</text>
+    <text x="580" y="155" text-anchor="middle" font-size="22" font-weight="700" fill="#1e88e5">Observe Adjacency First</text>
+    <text x="580" y="191" text-anchor="middle" font-size="19" fill="#455a64">Adjacent regions share an edge</text>
+    <text x="580" y="225" text-anchor="middle" font-size="19" fill="#455a64">Then count by state transitions</text>
   </g>
 
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="5s" dur="0.3s" fill="freeze"/>
     <animate attributeName="opacity" from="1" to="0" begin="9.8s" dur="0.2s" fill="freeze"/>
     <rect x="405" y="96" width="350" height="96" rx="7" fill="#fff8e1" stroke="#ffcc80" stroke-width="1.5"/>
-    <text x="420" y="120" font-size="20" font-weight="700" fill="#6d4c41">固定 A 后，5 种颜色等价</text>
-    <circle cx="430" cy="148" r="14" fill="#e53935"/>
-    <circle cx="490" cy="148" r="14" fill="#fb8c00"/>
-    <circle cx="550" cy="148" r="14" fill="#1e88e5"/>
-    <circle cx="610" cy="148" r="14" fill="#43a047"/>
-    <circle cx="670" cy="148" r="14" fill="#fdd835"/>
-    <text x="430" y="181" text-anchor="middle" font-size="18" fill="#455a64">红</text>
-    <text x="490" y="181" text-anchor="middle" font-size="18" fill="#455a64">橙</text>
-    <text x="550" y="181" text-anchor="middle" font-size="18" fill="#455a64">蓝</text>
-    <text x="610" y="181" text-anchor="middle" font-size="18" fill="#455a64">绿</text>
-    <text x="670" y="181" text-anchor="middle" font-size="18" fill="#455a64">黄</text>
+    <text x="580" y="120" text-anchor="middle" font-size="19" font-weight="700" fill="#6d4c41">Fix A: all 5 colors are symmetric</text>
+    <circle cx="444" cy="148" r="14" fill="#e53935"/>
+    <circle cx="512" cy="148" r="14" fill="#fb8c00"/>
+    <circle cx="580" cy="148" r="14" fill="#1e88e5"/>
+    <circle cx="648" cy="148" r="14" fill="#43a047"/>
+    <circle cx="716" cy="148" r="14" fill="#fdd835"/>
+    <text x="444" y="181" text-anchor="middle" font-size="15" fill="#455a64">Red</text>
+    <text x="512" y="181" text-anchor="middle" font-size="15" fill="#455a64">Orange</text>
+    <text x="580" y="181" text-anchor="middle" font-size="15" fill="#455a64">Blue</text>
+    <text x="648" y="181" text-anchor="middle" font-size="15" fill="#455a64">Green</text>
+    <text x="716" y="181" text-anchor="middle" font-size="15" fill="#455a64">Yellow</text>
   </g>
 
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="10s" dur="0.35s" fill="freeze"/>
     <text x="405" y="84" font-size="20" font-weight="700" fill="#263238">State Transition (Fixed A)</text>
 
-    <rect x="405" y="94" width="85" height="31" rx="5" fill="#e8f5e9"/>
-    <text x="447" y="115" text-anchor="middle" font-size="19" font-weight="700" fill="#2e7d32">Same as A</text>
-    <text x="505" y="108" font-size="18" fill="#37474f">Next: Same 0, Diff 4</text>
-    <text x="505" y="130" font-size="18" fill="#607d8b">All 4 choices differ from A</text>
+    <rect x="405" y="94" width="102" height="31" rx="5" fill="#e8f5e9"/>
+    <text x="456" y="115" text-anchor="middle" font-size="15" font-weight="700" fill="#2e7d32">Same as A</text>
+    <text x="518" y="108" font-size="16" fill="#37474f">Next: Same 0, Diff 4</text>
+    <text x="518" y="128" font-size="15" fill="#607d8b">All 4 choices differ from A</text>
 
-    <rect x="405" y="143" width="85" height="31" rx="5" fill="#e3f2fd"/>
-    <text x="447" y="164" text-anchor="middle" font-size="19" font-weight="700" fill="#1565c0">Diff from A</text>
-    <text x="505" y="154" font-size="18" fill="#37474f">Next: Same 1, Diff 3</text>
-    <text x="505" y="174" font-size="18" fill="#607d8b">1 choice matches A’s color</text>
+    <rect x="405" y="143" width="102" height="31" rx="5" fill="#e3f2fd"/>
+    <text x="456" y="164" text-anchor="middle" font-size="15" font-weight="700" fill="#1565c0">Diff from A</text>
+    <text x="518" y="156" font-size="16" fill="#37474f">Next: Same 1, Diff 3</text>
+    <text x="518" y="176" font-size="15" fill="#607d8b">1 choice matches A’s color</text>
 
     <text x="430" y="197" text-anchor="middle" font-size="18" font-weight="700" fill="#455a64">Region</text>
     <text x="545" y="197" text-anchor="middle" font-size="18" font-weight="700" fill="#455a64">Same A</text>
@@ -192,8 +192,8 @@
     <animate attributeName="opacity" from="1" to="0" begin="5s" dur="0.25s" fill="freeze"/>
     <rect x="18" y="440" width="5" height="34" rx="2" fill="#1e88e5"/>
     <text x="400" y="448" text-anchor="middle" font-size="20" fill="#1f2937">
-      <tspan x="400" dy="0">六个Region首尾相接，构成一个环</tspan>
-      <tspan x="400" dy="27">A—B—C—D—E—F—A are all adjacent</tspan>
+      <tspan x="400" dy="0">Six regions form a closed ring</tspan>
+      <tspan x="400" dy="27">A—B—C—D—E—F—A are each adjacent</tspan>
     </text>
   </g>
 
