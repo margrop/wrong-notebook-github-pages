@@ -5,6 +5,8 @@ on:
     branches: [main, master]
   pull_request:
     branches: [main, master]
+  schedule:
+    - cron: '15 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -27,6 +29,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - name: 同步最新正式版清单
+        if: github.event_name != 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/sync_latest.py
       - name: 配置 Pages
         id: pages
         if: github.event_name != 'pull_request'
@@ -81,6 +88,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - name: 同步最新正式版清单
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/sync_latest.py
       - name: 生成 www.ponynote.com 静态站点
         env:
           SITE_URL: https://www.ponynote.com

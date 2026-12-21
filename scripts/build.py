@@ -57,6 +57,9 @@ def main() -> None:
         target.write_text(render(source, path, group, site_url), encoding="utf-8")
     # 仅复制官网资源；原应用的源码、数据库与配置不会进入发布包。
     shutil.copytree(ROOT / "assets", OUTPUT / "assets", dirs_exist_ok=True)
+    latest_manifest = ROOT / "latest.json"
+    if latest_manifest.is_file():
+        shutil.copy2(latest_manifest, OUTPUT / "latest.json")
     (OUTPUT / ".nojekyll").touch()
     files = [file for file in OUTPUT.rglob("*") if file.is_file()]
     size = sum(file.stat().st_size for file in files)
