@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-22T15:13:10Z",
+  "source": {
+    "name": "小马错题本 群晖套件源",
+    "nameEn": "PonyNote Synology Package Source",
+    "url": "https://www.ponynote.com/spk/",
+    "repository": "margrop/wrong-notebook",
+    "maintainer": "margrop",
+    "maintainerUrl": "https://github.com/margrop/wrong-notebook",
+    "distributor": "margrop",
+    "distributorUrl": "https://github.com/margrop/wrong-notebook"
+  },
+  "package": {
+    "id": "wrongnotebook",
+    "displayName": {
+      "default": "小马错题本",
+      "chs": "小马错题本",
+      "cht": "小马错题本",
+      "enu": "PonyNote"
+    },
+    "description": {
+      "default": "面向中小学生的智能错题本与试卷整理工具，基于 Container Manager 运行 Docker 镜像，默认访问端口 39300。",
+      "chs": "面向中小学生的智能错题本与试卷整理工具，基于 Container Manager 运行 Docker 镜像，默认访问端口 39300。",
+      "cht": "面向中小学生的智能错题本与试卷整理工具，基于 Container Manager 运行 Docker 镜像，默认访问端口 39300。",
+      "enu": "AI-powered error notebook and exam review tool for students. Runs via Container Manager on port 39300."
+    },
+    "osMinVer": "7.2.1-69057",
+    "deppkgs": {
+      "ContainerManager": {
+        "min": "20.10.23-1432"
+      }
+    },
+    "flags": {
+      "startable": "yes",
+      "qinst": false,
+      "qstart": false,
+      "qupgrade": true
+    },
+    "thumbnail": [
+      "https://www.ponynote.com/spk/icons/PACKAGE_ICON.PNG",
+      "https://www.ponynote.com/spk/icons/PACKAGE_ICON.PNG",
+      "https://www.ponynote.com/spk/icons/PACKAGE_ICON.PNG"
+    ],
+    "thumbnailRetina": [
+      "https://www.ponynote.com/spk/icons/PACKAGE_ICON_256.PNG",
+      "https://www.ponynote.com/spk/icons/PACKAGE_ICON_256.PNG"
+    ],
+    "snapshot": []
+  },
+  "archs": {
+    "x86_64": {
+      "label": "x86_64 (Intel / AMD)",
+      "aliases": [
+        "x86_64",
+        "apollolake",
+        "avoton",
+        "braswell",
+        "broadwell",
+        "broadwellnk",
+        "broadwellnkv2",
+        "broadwellntb",
+        "broadwellntbap",
+        "bromolow",
+        "cedarview",
+        "coffeelake",
+        "denverton",
+        "epyc7002",
+        "geminilake",
+        "geminilakenk",
+        "grantley",
+        "icelaked",
+        "kvmx64",
+        "purley",
+        "r1000",
+        "r1000nk",
+        "skylaked",
+        "v1000",
+        "v1000nk"
+      ]
+    },
+    "arm64": {
+      "label": "ARM64 (ARMv8)",
+      "aliases": [
+        "armv8",
+        "aarch64",
+        "rtd1296",
+        "rtd1619",
+        "rtd1619b",
+        "armada37xx"
+      ]
+    }
+  },
+  "builds": [
+    {
+      "package": "wrongnotebook",
+      "version": "2026.12.20-9999",
+      "releaseVersion": "2026.12.20",
+      "tag": "v2026.12.20",
+      "beta": false,
+      "arch": "x86_64",
+      "archLabel": "x86_64 (Intel / AMD)",
+      "osMinVer": "7.2.1-69057",
+      "filename": "WrongNotebook-Synology-2026.12.20-x86_64.spk",
+      "link": "https://github.com/margrop/wrong-notebook/releases/download/v2026.12.20/WrongNotebook-Synology-2026.12.20-x86_64.spk",
+      "md5": "5041b44ba07598aef63154f01f542804",
+      "size": 105902080,
+      "publishedAt": "2026-12-20T15:05:32Z"
+    },
+    {
+      "package": "wrongnotebook",
+      "version": "2026.12.20-9999",
+      "releaseVersion": "2026.12.20",
+      "tag": "v2026.12.20",
+      "beta": false,
+      "arch": "arm64",
+      "archLabel": "ARM64 (ARMv8)",
+      "osMinVer": "7.2.1-69057",
+      "filename": "WrongNotebook-Synology-2026.12.20-arm64.spk",
+      "link": "https://github.com/margrop/wrong-notebook/releases/download/v2026.12.20/WrongNotebook-Synology-2026.12.20-arm64.spk",
+      "md5": "52d80f4adfc32340b52e9afa75eccf40",
+      "size": 104529920,
+      "publishedAt": "2026-12-20T15:05:32Z"
+    }
+  ]
+}

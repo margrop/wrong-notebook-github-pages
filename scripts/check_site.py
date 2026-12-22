@@ -44,7 +44,7 @@ class PageParser(HTMLParser):
 
 # 需要检查的页面及其语言
 PAGES = {"index.html": "zh-CN", "en/index.html": "en", "download/index.html": "zh-CN", "en/download/index.html": "en",
-         "privacy/index.html": "zh-CN", "en/privacy/index.html": "en"}
+         "privacy/index.html": "zh-CN", "en/privacy/index.html": "en", "spk/index.html": "zh-CN"}
 
 
 def check_page(root: Path, name: str, language: str) -> tuple[PageParser, list[str]]:
@@ -93,6 +93,8 @@ def main() -> int:
         page, page_errors = check_page(root, name, language)
         errors.extend(page_errors)
         summary.append(f"{name} {len(page.ids)} 个 ID、{len(page.links)} 个资源/链接")
+    if not (root / "spk" / "manifest.json").is_file():
+        errors.append("缺少 spk/manifest.json，请先运行 python3 scripts/sync_spk.py 和 python3 scripts/build.py")
     for path in root.rglob("*"):
         if path.is_file() and path.suffix in {".db", ".sqlite", ".sqlite3", ".env", ".pem", ".key"}:
             errors.append(f"发布包中发现不应发布的文件：{path.relative_to(root)}")
