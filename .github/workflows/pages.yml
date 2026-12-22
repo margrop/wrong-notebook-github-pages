@@ -29,11 +29,13 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - name: 同步最新正式版清单
+      - name: 同步最新正式版清单与群晖 SPK 源清单
         if: github.event_name != 'pull_request'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/sync_latest.py
+        run: |
+          python3 scripts/sync_latest.py
+          python3 scripts/sync_spk.py
       - name: 配置 Pages
         id: pages
         if: github.event_name != 'pull_request'
@@ -45,7 +47,7 @@ jobs:
       - name: 检查资源与站内链接
         run: python3 scripts/check_site.py dist
       - name: 检查脚本语法
-        run: node --check assets/site.js && node --check assets/theme.js && node --check assets/download.js
+        run: node --check assets/site.js && node --check assets/theme.js && node --check assets/download.js && node --check assets/spk.js && node --input-type=module --check < functions/spk/index.js
       - name: 检查深色样式与 styles.css 同步
         run: python3 scripts/dark_css.py --check
       - name: 上传 Pages 文件
@@ -88,10 +90,12 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - name: 同步最新正式版清单
+      - name: 同步最新正式版清单与群晖 SPK 源清单
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/sync_latest.py
+        run: |
+          python3 scripts/sync_latest.py
+          python3 scripts/sync_spk.py
       - name: 生成 www.ponynote.com 静态站点
         env:
           SITE_URL: https://www.ponynote.com

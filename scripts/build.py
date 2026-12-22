@@ -19,6 +19,7 @@ PAGES = [
     ("en/download/index.html", "en/download/", "en", "download"),
     ("privacy/index.html", "privacy/", "zh-CN", "privacy"),
     ("en/privacy/index.html", "en/privacy/", "en", "privacy"),
+    ("spk/index.html", "spk/", "zh-CN", "spk"),
 ]
 
 
@@ -60,6 +61,13 @@ def main() -> None:
     latest_manifest = ROOT / "latest.json"
     if latest_manifest.is_file():
         shutil.copy2(latest_manifest, OUTPUT / "latest.json")
+    spk_manifest = ROOT / "spk" / "manifest.json"
+    if spk_manifest.is_file():
+        (OUTPUT / "spk").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(spk_manifest, OUTPUT / "spk" / "manifest.json")
+    spk_icons = ROOT / "spk" / "icons"
+    if spk_icons.is_dir():
+        shutil.copytree(spk_icons, OUTPUT / "spk" / "icons", dirs_exist_ok=True)
     (OUTPUT / ".nojekyll").touch()
     files = [file for file in OUTPUT.rglob("*") if file.is_file()]
     size = sum(file.stat().st_size for file in files)
