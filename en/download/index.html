@@ -107,7 +107,7 @@
                 <a class="dl-button" data-asset="win-setup" data-variant="windows" href="https://github.com/margrop/wrong-notebook/releases/latest"><span><strong>Installer · x64</strong><small>.exe setup</small></span><span class="dl-size" data-size></span><svg class="icon"><use href="#i-download"/></svg></a>
                 <a class="dl-button" data-asset="win-portable" href="https://github.com/margrop/wrong-notebook/releases/latest"><span><strong>Portable · x64</strong><small>Portable .exe, no installation</small></span><span class="dl-size" data-size></span><svg class="icon"><use href="#i-download"/></svg></a>
               </div>
-              <p class="download-note">The current Windows installers are unsigned. The project has been accepted by <a href="https://signpath.org" target="_blank" rel="noopener noreferrer">SignPath Foundation</a> for code signing and is being set up; releases built after the production certificate is issued will be digitally signed. If SmartScreen appears, choose “Run anyway”. Windows 11 on ARM runs the x64 build through built-in emulation.</p>
+              <p class="download-note">CLI install: Scoop (<code>scoop bucket add margrop https://github.com/margrop/scoop-bucket &amp;&amp; scoop install margrop/wrong-notebook</code>) or WinGet (<code>winget install margrop.WrongNotebook</code>). The current Windows installers are unsigned. The project has been accepted by <a href="https://signpath.org" target="_blank" rel="noopener noreferrer">SignPath Foundation</a> for code signing and is being set up; releases built after the production certificate is issued will be digitally signed. If SmartScreen appears, choose “Run anyway”. Windows 11 on ARM runs the x64 build through built-in emulation.</p>
             </article>
 
             <article class="download-card" data-platform="mac" aria-labelledby="dl-mac">
@@ -119,7 +119,7 @@
                 <a class="dl-button" data-asset="mac-arm64-zip" href="https://github.com/margrop/wrong-notebook/releases/latest"><span><strong>Apple silicon · arm64</strong><small>.zip archive</small></span><span class="dl-size" data-size></span><svg class="icon"><use href="#i-download"/></svg></a>
                 <a class="dl-button" data-asset="mac-x64-zip" href="https://github.com/margrop/wrong-notebook/releases/latest"><span><strong>Intel · x64</strong><small>.zip archive</small></span><span class="dl-size" data-size></span><svg class="icon"><use href="#i-download"/></svg></a>
               </div>
-              <p class="download-note">The app is not signed by Apple. If macOS says it is damaged or can’t be opened, move it to Applications and run <code>xattr -cr /Applications/WrongNotebook.app</code> and <code>codesign --force --deep --sign - /Applications/WrongNotebook.app</code> in Terminal, then open it. Not sure which chip you have? Check “About This Mac”.</p>
+              <p class="download-note">Or install via Homebrew: <code>brew install --cask --no-quarantine margrop/tap/wrong-notebook</code> (run <code>brew trust margrop/tap</code> first on newer Homebrew versions). The app is not signed by Apple. If a manual install says it is damaged or can’t be opened, move it to Applications and run <code>xattr -cr /Applications/WrongNotebook.app</code> and <code>codesign --force --deep --sign - /Applications/WrongNotebook.app</code> in Terminal, then open it. Not sure which chip you have? Check “About This Mac”.</p>
             </article>
 
             <article class="download-card" data-platform="linux" aria-labelledby="dl-linux">
