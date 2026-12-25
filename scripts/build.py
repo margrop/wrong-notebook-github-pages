@@ -68,6 +68,9 @@ def main() -> None:
     spk_icons = ROOT / "spk" / "icons"
     if spk_icons.is_dir():
         shutil.copytree(spk_icons, OUTPUT / "spk" / "icons", dirs_exist_ok=True)
+    apt_dir = ROOT / "apt"
+    if apt_dir.is_dir():
+        shutil.copytree(apt_dir, OUTPUT / "apt", dirs_exist_ok=True)
     (OUTPUT / ".nojekyll").touch()
     files = [file for file in OUTPUT.rglob("*") if file.is_file()]
     size = sum(file.stat().st_size for file in files)

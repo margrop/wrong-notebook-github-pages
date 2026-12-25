@@ -1,0 +1,38 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Origin: WrongNotebook
+Label: WrongNotebook
+Suite: stable
+Codename: stable
+Date: Fri, 25 Dec 2026 21:37:08 GMT
+Architectures: amd64 arm64
+Components: main
+Description: Official APT repository for WrongNotebook
+MD5Sum:
+ aec3fecabb043bfb23890d662731925a              599 main/binary-amd64/Packages
+ f4692f08aea68802b389d0da2a80d23f              467 main/binary-amd64/Packages.gz
+ 14da53dbd12cee23b0032c8493458fff              599 main/binary-arm64/Packages
+ 0c8e60f7abd706cfc45980287d36ec97              469 main/binary-arm64/Packages.gz
+SHA256:
+ 3f5ef8ae05314a1e8bcfef05a9a6af61cd41e34cd882893b9952de01728e8157              599 main/binary-amd64/Packages
+ fcb23474e37eddbe4c9594231e76842c433eb919f94664c60e7cacda45f926ce              467 main/binary-amd64/Packages.gz
+ d023dbb4cb700368fda39f309ae48b6a7996fdd74fbdad7fd0fdb2a855dbc77e              599 main/binary-arm64/Packages
+ bf5e03b872142cf12b83084dfd2c4fc5e6027c157140fb3f7a4e40c3aeb71199              469 main/binary-arm64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQJPBAEBCAA5FiEE7yI+csHBca1IENyncGpxeo0VBxcFAmsu4gQbFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMCwzAAoJEHBqcXqNFQcXdbsP+QGHIdgy0r8OWV6gdVGg
+HNvOGj73Dd8Rm5RoylW53Kp28DZnREIfwS1VOTOzG0H6enUEx6UidBzQxXyordnN
+6+deA4LGSDoTsHxYAkm2WcWz0oCL6hc22h+2tqq0ha6x2r7FLzYoJLVCwgAEq0W8
+bTVMUtESkdcNDdczYIZT8p2ZK8R/srpQ/mmBbkt3FipyzsxJ9TDTgFnq2tqRJ/xJ
+LOJg7PnFYkdhzld8LISoIPEKXPGRE0DknNSsEhd9jTT4W2j9EG42io00jI0ltaif
+MAWn7B3gOe9Gd9Oa8BZYevdAY9khZVCLGlW0sYVQSXWogaThi0Xnc6+W38wKpL5Y
+zcIgGLCZn7Wacaq6C0o2WnPEJ+jS+GqM2s1uNa3mDk1+9F12ZWh1qvvmH1M4DiwB
+HvcMFzqwp8IPxRFqufeFFkZLCB47MGeRZNcHlRc6pHHjyuIImqucuUthxhA26+pP
+3firNhA1szdKOmS1n8dPaxneO8KfD2+UL1KlcNJBSHjHLcFqoUcEV/I/tlBN9OBD
+BN8MGELRdHEyObez7ECwrvmvAv6mFZffkJqQWMGFobinX3Rk140q9EYxsP/NMS1p
+Nqa2xuhKChlmFifAfnHwwTIoqZ87VMAzPoIa+pB5DfVlRHcTEkLf8T3I1/2BkGFJ
+D8uYb9aRvKxl0u0r5+8tyrN9
+=oFRX
+-----END PGP SIGNATURE-----

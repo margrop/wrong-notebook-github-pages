@@ -1,0 +1,16 @@
+Package: wrong-notebook-desktop
+Version: 2026.12.20
+Architecture: arm64
+Maintainer: margrop <margrop@users.noreply.github.com>
+Installed-Size: 415210
+Depends: libnss3, libgtk-3-0, libxss1, libasound2 | libasound2t64, libgbm1, xdg-utils
+Recommends: libappindicator3-1
+Section: education
+Priority: optional
+Homepage: https://www.ponynote.com/
+Filename: pool/main/w/wrong-notebook-desktop/WrongNotebook-Linux-2026.12.20-arm64.deb
+Size: 129855900
+SHA256: 537bc846479dcb4161af6bf964d04d4e5ceef55e4d974bef9c6781b7a66e7b8a
+Description: 小马错题本
+ 错题本桌面版：内置服务端，开箱即用
+
