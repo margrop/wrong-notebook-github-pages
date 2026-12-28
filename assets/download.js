@@ -8,17 +8,21 @@
   const CACHE_MS = 10 * 60 * 1000;
   const GEO_CACHE_KEY = "wn-download-geo";
   const GEO_CACHE_MS = 30 * 60 * 1000;
-  const SOURCE_CACHE_KEY = "wn-download-auto-source";
+  const SOURCE_CACHE_KEY = "wn-download-auto-source-v2";
   const SOURCE_CACHE_MS = 10 * 60 * 1000;
   const SOURCE_PREFERENCE_KEY = "wn-download-source-preference";
   const GEO_TIMEOUT_MS = 3500;
   const PROXY_TIMEOUT_MS = 5000;
+  const CNB_REPO = "margrop/wrong-notebook";
+  const CNB_RELEASE_DOWNLOAD_BASE = `https://cnb.cool/${CNB_REPO}/-/releases/download`;
+  const GITHUB_RELEASE_DOWNLOAD_RE = /^https:\/\/github\.com\/margrop\/wrong-notebook\/releases\/download\/([^/]+)\/(.+)$/;
   const PROBE_TARGET = "https://raw.githubusercontent.com/margrop/wrong-notebook/main/LICENSE";
   const PROBE_MARKER = "MIT License";
   const isEnglish = document.documentElement.lang.startsWith("en");
 
   const SOURCES = {
     auto: { id: "auto", prefix: "" },
+    cnb: { id: "cnb", prefix: "" },
     github: { id: "github", prefix: "" },
     ghfast: { id: "ghfast", prefix: "https://ghfast.top/" },
     ghproxy: { id: "ghproxy", prefix: "https://gh-proxy.net/" },
@@ -76,7 +80,8 @@
       "android-tablet": "Download for Android tablet",
     },
     sources: {
-      auto: "Auto (China: test accelerators)",
+      auto: "Auto (China: prefer CNB CDN)",
+      cnb: "CNB China CDN",
       github: "GitHub direct",
       ghfast: "ghfast.top",
       ghproxy: "gh-proxy.net",
@@ -122,7 +127,8 @@
       "android-tablet": "下载安卓平板版",
     },
     sources: {
-      auto: "自动选择（中国大陆自动测速）",
+      auto: "自动选择（中国大陆优先 CNB）",
+      cnb: "CNB 国内加速",
       github: "GitHub 原版",
       ghfast: "ghfast.top",
       ghproxy: "gh-proxy.net",
@@ -167,6 +173,7 @@
   let selectedSourceId = "auto";
   let activeSourceId = "github";
   let sourceDecision = 0;
+  let currentReleaseVersion = "";
 
   // Safari 与 Firefox 不提供 CPU 架构，按 WebGL 显卡名称区分 Intel 与 Apple 芯片的 Mac；无法判断时按 Apple 芯片处理
   function macArchFromGpu() {
@@ -294,6 +301,13 @@
   }
 
   function buildSourceUrl(sourceId, directUrl) {
+    if (sourceId === "cnb") {
+      const match = GITHUB_RELEASE_DOWNLOAD_RE.exec(directUrl);
+      if (match) {
+        return `${CNB_RELEASE_DOWNLOAD_BASE}/${match[1]}/${match[2]}`;
+      }
+      return directUrl;
+    }
     const source = hasSource(sourceId) ? SOURCES[sourceId] : SOURCES.github;
     return source.prefix && isGithubUrl(directUrl) ? source.prefix + directUrl : directUrl;
   }
@@ -395,10 +409,52 @@
     }
   }
 
-  async function chooseChinaSource() {
+  async function probeCnbSource(version) {
+    if (!version) throw new Error("Missing release version for CNB probe");
+    const started = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), PROXY_TIMEOUT_MS);
+    try {
+      const probeUrl = `${CNB_RELEASE_DOWNLOAD_BASE}/v${encodeURIComponent(version)}/SHA256SUMS.txt`;
+      const response = await fetch(probeUrl, {
+        mode: "cors",
+        credentials: "omit",
+        cache: "no-store",
+        redirect: "follow",
+        signal: controller.signal,
+      });
+      if (!response.ok) throw new Error("CNB " + response.status);
+      const body = await response.text();
+      if (!/[0-9a-f]{64}\s+/i.test(body)) throw new Error("CNB probe checksum mismatch");
+      const ended = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+      return { id: "cnb", latency: Math.max(1, Math.round(ended - started)) };
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  async function chooseChinaSource(version) {
     const cached = readStorage(sessionStorage, SOURCE_CACHE_KEY);
-    if (cached && Date.now() - cached.time < SOURCE_CACHE_MS && hasSource(cached.sourceId) && cached.sourceId !== "auto" && cached.sourceId !== "github") {
+    if (
+      cached
+      && Date.now() - cached.time < SOURCE_CACHE_MS
+      && cached.version === version
+      && hasSource(cached.sourceId)
+      && cached.sourceId !== "auto"
+      && cached.sourceId !== "github"
+    ) {
       return cached;
+    }
+    // 优先探测 CNB 国内直链：SHA256SUMS.txt 固定最后上传，可访问即代表当前正式版全量资产已同步就绪
+    if (version) {
+      try {
+        const cnb = await probeCnbSource(version);
+        const chosen = { time: Date.now(), version, sourceId: cnb.id, latency: cnb.latency };
+        writeStorage(sessionStorage, SOURCE_CACHE_KEY, chosen);
+        return chosen;
+      } catch {
+        // CNB 尚未同步当前版本或暂不可达时，自动回退第三方加速线路测速
+      }
     }
     const results = await Promise.allSettled(PROXY_SOURCE_IDS.map((id) => probeSource(id)));
     const valid = results
@@ -406,12 +462,12 @@
       .map((result) => result.value)
       .sort((a, b) => a.latency - b.latency);
     if (!valid.length) return null;
-    const chosen = { time: Date.now(), sourceId: valid[0].id, latency: valid[0].latency };
+    const chosen = { time: Date.now(), version, sourceId: valid[0].id, latency: valid[0].latency };
     writeStorage(sessionStorage, SOURCE_CACHE_KEY, chosen);
     return chosen;
   }
 
-  async function resolveAutoSource(token) {
+  async function resolveAutoSource(token, version) {
     setSourceStatus(text.sourceStatus.initial);
     const geo = await detectCountry();
     if (token !== sourceDecision || selectedSourceId !== "auto") return;
@@ -425,7 +481,7 @@
       setSourceStatus(text.sourceStatus.outside);
       return;
     }
-    const chosen = await chooseChinaSource();
+    const chosen = await chooseChinaSource(version);
     if (token !== sourceDecision || selectedSourceId !== "auto") return;
     if (!chosen) {
       applyDownloadSource("github");
@@ -448,18 +504,14 @@
         sourceDecision += 1;
         if (next === "auto") {
           applyDownloadSource("github");
-          void resolveAutoSource(sourceDecision);
+          void resolveAutoSource(sourceDecision, currentReleaseVersion);
         } else {
           applyDownloadSource(next);
           setSourceStatus(text.sourceStatus.manual(sourceName(next)));
         }
       });
     });
-    if (selectedSourceId === "auto") {
-      applyDownloadSource("github");
-      sourceDecision += 1;
-      void resolveAutoSource(sourceDecision);
-    } else {
+    if (selectedSourceId !== "auto") {
       applyDownloadSource(selectedSourceId);
       setSourceStatus(text.sourceStatus.manual(sourceName(selectedSourceId)));
     }
@@ -531,13 +583,19 @@
     let release = null;
     try {
       release = await loadRelease();
+      currentReleaseVersion = release.version || "";
       fillAssets(release);
     } catch {
       setText("[data-release-version]", text.releaseFallback);
     }
     showSystem(await systemPromise, release);
-    // showSystem 可能刚为首页主按钮补上实际文件地址，再应用一次当前线路。
-    applyDownloadSource(activeSourceId);
+    if (selectedSourceId === "auto") {
+      applyDownloadSource("github");
+      sourceDecision += 1;
+      void resolveAutoSource(sourceDecision, currentReleaseVersion);
+    } else {
+      applyDownloadSource(activeSourceId);
+    }
   }
 
   void init();
