@@ -1,14 +1,14 @@
 {
-  "version": "2026.12.20",
-  "tag": "v2026.12.20",
-  "publishedAt": "2026-12-20T15:05:32Z",
+  "version": "2026.12.26",
+  "tag": "v2026.12.26",
+  "publishedAt": "2026-12-26T11:26:16Z",
   "downloadUrl": "https://www.ponynote.com/download/",
-  "releaseUrl": "https://github.com/margrop/wrong-notebook/releases/tag/v2026.12.20",
+  "releaseUrl": "https://github.com/margrop/wrong-notebook/releases/tag/v2026.12.26",
   "highlights": [
-    "支持批量手动修改错题掌握状态（待复习/复习中/已掌握） (#343)",
-    "手机端开放与 PC 一致的全部录题入口并适配窄屏表单",
-    "优化自部署首次初始化引导与令牌粘贴入口",
-    "手机端录入页新增与相册平齐的弱化文件导入入口",
-    "支持错题一键标熟与取消标熟（保留原题）"
+    "简化 AI 设置页交互与渐进式折叠布局",
+    "support per-task thinking level policy and cross-model clamping (#348)",
+    "桌面版支持可选的局域网安全访问",
+    "支持 Debian/Ubuntu APT 源自动发布并同步 README 与 Wiki",
+    "支持 Scoop 与 WinGet 安装及正式版自动发布"
   ]
 }

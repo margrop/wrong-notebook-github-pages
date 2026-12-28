@@ -4,7 +4,9 @@
 // 中国大陆访客会自动测速可用的第三方线路；未启用脚本或 GitHub 接口不可用时保持 Releases 默认链接。
 (() => {
   const RELEASE_API = "https://api.github.com/repos/margrop/wrong-notebook/releases/latest";
-  const CACHE_KEY = "wn-latest-release";
+  const FALLBACK_LATEST_URL = new URL("../latest.json", document.currentScript ? document.currentScript.src : document.baseURI).href;
+  const RELEASE_TIMEOUT_MS = 4500;
+  const CACHE_KEY = "wn-latest-release-v2";
   const CACHE_MS = 10 * 60 * 1000;
   const GEO_CACHE_KEY = "wn-download-geo";
   const GEO_CACHE_MS = 30 * 60 * 1000;
@@ -243,20 +245,81 @@
     return cached && Date.now() - cached.time < CACHE_MS ? cached.release : null;
   }
 
+  // 当 GitHub API 在国内超时或限流时，按 latest.json 的版本号拼出标准安装包清单，确保 CNB / 加速线路仍可正常改写所有按钮
+  function buildAssetsFromVersion(version) {
+    const tag = `v${version}`;
+    const base = `https://github.com/margrop/wrong-notebook/releases/download/${tag}`;
+    const names = [
+      `WrongNotebook-Win-Setup-${version}-x64.exe`,
+      `WrongNotebook-Win-Portable-${version}-x64.exe`,
+      `WrongNotebook-Mac-${version}-arm64.dmg`,
+      `WrongNotebook-Mac-${version}-arm64.zip`,
+      `WrongNotebook-Mac-${version}-x64.dmg`,
+      `WrongNotebook-Mac-${version}-x64.zip`,
+      `WrongNotebook-Linux-${version}-x86_64.AppImage`,
+      `WrongNotebook-Linux-${version}-amd64.deb`,
+      `WrongNotebook-Linux-${version}-arm64.AppImage`,
+      `WrongNotebook-Linux-${version}-arm64.deb`,
+      `WrongNotebook-Android-Phone-${version}.apk`,
+      `WrongNotebook-Android-Tablet-${version}.apk`,
+      `WrongNotebook-Android-Client-Phone-${version}.apk`,
+      `WrongNotebook-Android-Client-Tablet-${version}.apk`,
+      `WrongNotebook-FnOS-${version}-x86.fpk`,
+      `WrongNotebook-FnOS-${version}-arm.fpk`,
+      `WrongNotebook-Synology-${version}-x86_64.spk`,
+      `WrongNotebook-Synology-${version}-arm64.spk`,
+      `WrongNotebook-QNAP-${version}-x86_64.qpkg`,
+      `WrongNotebook-QNAP-${version}-arm64.qpkg`,
+      `wrong-notebook-${version}.tgz`,
+      "SHA256SUMS.txt",
+    ];
+    return names.map((name) => ({ name, url: `${base}/${name}`, size: 0 }));
+  }
+
+  async function loadReleaseFromLatestJson() {
+    const response = await fetch(FALLBACK_LATEST_URL, { headers: { Accept: "application/json" } });
+    if (!response.ok) throw new Error(`latest.json ${response.status}`);
+    const data = await response.json();
+    const version = String(data.version || data.tag || "").replace(/^v/, "").trim();
+    if (!version) throw new Error("latest.json missing version");
+    return {
+      version,
+      date: data.publishedAt || "",
+      url: data.releaseUrl || `https://github.com/margrop/wrong-notebook/releases/tag/v${version}`,
+      assets: buildAssetsFromVersion(version),
+    };
+  }
+
   async function loadRelease() {
     const cached = readCache();
     if (cached) return cached;
-    const response = await fetch(RELEASE_API, { headers: { Accept: "application/vnd.github+json" } });
-    if (!response.ok) throw new Error(`GitHub API ${response.status}`);
-    const data = await response.json();
-    const release = {
-      version: String(data.tag_name || "").replace(/^v/, ""),
-      date: data.published_at,
-      url: data.html_url,
-      assets: (data.assets || []).map((asset) => ({ name: asset.name, url: asset.browser_download_url, size: asset.size })),
-    };
-    writeStorage(sessionStorage, CACHE_KEY, { time: Date.now(), release });
-    return release;
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), RELEASE_TIMEOUT_MS);
+      let response;
+      try {
+        response = await fetch(RELEASE_API, {
+          headers: { Accept: "application/vnd.github+json" },
+          signal: controller.signal,
+        });
+      } finally {
+        clearTimeout(timeout);
+      }
+      if (!response.ok) throw new Error(`GitHub API ${response.status}`);
+      const data = await response.json();
+      const release = {
+        version: String(data.tag_name || "").replace(/^v/, ""),
+        date: data.published_at,
+        url: data.html_url,
+        assets: (data.assets || []).map((asset) => ({ name: asset.name, url: asset.browser_download_url, size: asset.size })),
+      };
+      writeStorage(sessionStorage, CACHE_KEY, { time: Date.now(), release });
+      return release;
+    } catch {
+      const fallback = await loadReleaseFromLatestJson();
+      writeStorage(sessionStorage, CACHE_KEY, { time: Date.now(), release: fallback });
+      return fallback;
+    }
   }
 
   function findAsset(release, id) {
