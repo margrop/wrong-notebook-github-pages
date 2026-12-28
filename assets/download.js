@@ -10,7 +10,7 @@
   const CACHE_MS = 10 * 60 * 1000;
   const GEO_CACHE_KEY = "wn-download-geo";
   const GEO_CACHE_MS = 30 * 60 * 1000;
-  const SOURCE_CACHE_KEY = "wn-download-auto-source-v2";
+  const SOURCE_CACHE_KEY = "wn-download-auto-source-v3";
   const SOURCE_CACHE_MS = 10 * 60 * 1000;
   const SOURCE_PREFERENCE_KEY = "wn-download-source-preference";
   const GEO_TIMEOUT_MS = 3500;
@@ -472,23 +472,19 @@
     }
   }
 
-  async function probeCnbSource(version) {
-    if (!version) throw new Error("Missing release version for CNB probe");
+  async function probeCnbSource() {
     const started = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), PROXY_TIMEOUT_MS);
     try {
-      const probeUrl = `${CNB_RELEASE_DOWNLOAD_BASE}/v${encodeURIComponent(version)}/SHA256SUMS.txt`;
-      const response = await fetch(probeUrl, {
-        mode: "cors",
+      // CNB 对带 Origin 的跨域 CORS fetch 返回 403，但正常浏览器 <a> 点击下载（无 Origin）直接 302 到 asset.cnb.cool；
+      // 因此这里用 no-cors 探测 cnb.cool 连通性与往返延迟即可，连通即优先启用官方 CNB 国内主线路。
+      await fetch("https://cnb.cool/favicon.ico", {
+        mode: "no-cors",
         credentials: "omit",
         cache: "no-store",
-        redirect: "follow",
         signal: controller.signal,
       });
-      if (!response.ok) throw new Error("CNB " + response.status);
-      const body = await response.text();
-      if (!/[0-9a-f]{64}\s+/i.test(body)) throw new Error("CNB probe checksum mismatch");
       const ended = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
       return { id: "cnb", latency: Math.max(1, Math.round(ended - started)) };
     } finally {
@@ -508,16 +504,14 @@
     ) {
       return cached;
     }
-    // 优先探测 CNB 国内直链：SHA256SUMS.txt 固定最后上传，可访问即代表当前正式版全量资产已同步就绪
-    if (version) {
-      try {
-        const cnb = await probeCnbSource(version);
-        const chosen = { time: Date.now(), version, sourceId: cnb.id, latency: cnb.latency };
-        writeStorage(sessionStorage, SOURCE_CACHE_KEY, chosen);
-        return chosen;
-      } catch {
-        // CNB 尚未同步当前版本或暂不可达时，自动回退第三方加速线路测速
-      }
+    // CNB 为官方正式版自动同步主线路，连通即优先选用
+    try {
+      const cnb = await probeCnbSource();
+      const chosen = { time: Date.now(), version, sourceId: cnb.id, latency: cnb.latency };
+      writeStorage(sessionStorage, SOURCE_CACHE_KEY, chosen);
+      return chosen;
+    } catch {
+      // cnb.cool 不可达时，自动回退第三方加速线路测速
     }
     const results = await Promise.allSettled(PROXY_SOURCE_IDS.map((id) => probeSource(id)));
     const valid = results
