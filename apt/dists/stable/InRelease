@@ -5,33 +5,33 @@ Origin: WrongNotebook
 Label: WrongNotebook
 Suite: stable
 Codename: stable
-Date: Sat, 26 Dec 2026 11:41:14 GMT
+Date: Thu, 31 Dec 2026 15:38:13 GMT
 Architectures: amd64 arm64
 Components: main
 Description: Official APT repository for WrongNotebook
 MD5Sum:
- 9696092050dba69310d971f0c4b23c90              678 main/binary-amd64/Packages
- d4caf95599383d1b296c4efe7ba2183c              486 main/binary-amd64/Packages.gz
- 4698951e274eb59f2879cf7bfbb2535c              678 main/binary-arm64/Packages
- c0e1e5c1ab81b6e0cd262f96e2cc73ea              485 main/binary-arm64/Packages.gz
+ f54cff9f0a49fefa4791e36b85bb637b              678 main/binary-amd64/Packages
+ fc8ffd4212a5c95942bf0d9837f8b757              486 main/binary-amd64/Packages.gz
+ 10083b62740bb6c0ec4307597a1a3bac              678 main/binary-arm64/Packages
+ e95aa2893bf4c8fe2e142b6bd5c4b122              486 main/binary-arm64/Packages.gz
 SHA256:
- 6fb9273897119b6db4875ffd7595bf9249ad469fd5026c37f76761459d6757cb              678 main/binary-amd64/Packages
- 996b88932334bdc4733ed481c4fb4b8f73873f74bfd12d232731296e1035379b              486 main/binary-amd64/Packages.gz
- e9ee92604bac69f7e6425b21668a867dbcac81ad99abe8917f2d2b150976f2b8              678 main/binary-arm64/Packages
- ca8217b02565764a13baab733679a5904d67c3f9b6dc61469c308876fb9a1023              485 main/binary-arm64/Packages.gz
+ ad6caeef7a2989c90161592f20a41f7ea0c4bfa581f4c3f03cac6b9f154d7b44              678 main/binary-amd64/Packages
+ dcb829f9d2164fc068abef876816870efd551f7f74ec70ceba9c41f60f12bfb4              486 main/binary-amd64/Packages.gz
+ bf688d6ca14bbf031fc3bd140a7028fcc86ba3a50459080d88ed33708469f699              678 main/binary-arm64/Packages
+ 97fa336246e445a4f2936f6b402f3a89fd202240d5ff489eda9039ff3c980518              486 main/binary-arm64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCAAdFiEE7yI+csHBca1IENyncGpxeo0VBxcFAmsvp9oACgkQcGpxeo0V
-BxfHJQ/+IJLFl+dtOrND5e1Fmzc6s1PKzBPuou9crU9gwkRIEc0LO6hiS55wW9s+
-in1Debd9hkwHut9aHUd2xtAsMa0GCKfCcdzFpzeStrOXRYnharbP/YetMxd+UKZu
-hwa5q3fiD0PuPLflHX9jbJJqIbDf47oSe8DmIOno/esSOXt2kdUx0NJY3S+PyDB0
-xsMIIXCkzfWnWVW+fRON28ib8ZtlLzziKDAMyWmtIlgTJttQ/Shjp2NrSLpIXWTf
-+y4alesMXxxThy+1U9rLYSJ3mooZmQWsRKtHX71pnChc4M4RDRkTXQ9CSYz2Bvrn
-/1UUZtdLZO7hqdrco1GjDteP/aDtJ1IQuy4cehPhiUqWsyDnZlVtHQkWvkxkLCkG
-nPTvuP0Gmscn+xjWRUcKPKoXWlgiO7Xb2zYUxXTPrf2U6lDEEojIFQVjs/keklRH
-uH8ZCyeRRKBcV7xx1uw9Zv2qAJuawVBX+vcHld0cd5RMdOc1DBps9HhQMnk6RizB
-0igdCalKbrnF8ppr9rkkO0n2RlHYiv0aHfMxIb8xIsJCNIhWB8UO1z90CI0rUfS/
-RyqGGG89yKcm63DccBryNPs+Wq5tWr7QDswZ4GMVQUlFOn+SMa9HNr2aZTlZWu57
-u71XvyeJv5oT5SVJJGOSut94mHZIWnITbkgC7LiZ+T//CLm3pfI=
-=W7rQ
+iQIzBAEBCAAdFiEE7yI+csHBca1IENyncGpxeo0VBxcFAms2duUACgkQcGpxeo0V
+Bxdb/w/+JQ35ZaQRaXruxCWWKmvhQqknRf9IuDwU7mPpLN8gjz/8aQAkosDEHynU
+ZdbU6uEHjqsJwiBlms3/BNNci1MT2HyaAkas1clUhxvSvwDh9pwtNQyPpebSlO6v
+mujym2hp4pSB8z8MCYyKrX2csLFhsH9d10cFD/UE/ecSBEt36444utCMP9kEfXKb
+8Wzt8dtLlAoCBTdQM+K1Y01OYVR+s9yRBrfwBTJDpsLDSE6ncCyATwwaLAxTB49B
+duZQmybM+N9l5o5Ux67bzyPDK/gQJPZ+MKRVM8vNRD/V/2QOtttxrXCCQLX3fEip
+Xi/xRnK3HFxTCeHv81iQSuq+rv1kR9q5IZOCuHCcXbjhaM9sfsf6Xq84e4s6TQsW
+I4M6FDm8wVoSX/fvKWlAkVXWsEIpnkeZ96kulcKNUDI9T5xgaHbie4e0wILM598Z
+NrY5yevtf5/7tKkmTQLFOxp31Am7e11aaBOoAmGij1ZE7bqqN7IS2TCD1BhrsHpW
+vYPjifOAcjUEa99bMjS1VNsiSGPL1gSvjMbMl21IT/+fOzwaNLmePn5ymkWEVsFQ
+Vshu82Kewxo3U3DKLFBw1m+YTOEo2ZxYrPRBm5Wf2kb6VfRXqjIPkwcIpkH4m3Ix
+RMRwPmg6mNBgk3bX1odcayWtvU+lMAeOZk8wfehr1Lxx2Pn9zak=
+=3Nmm
 -----END PGP SIGNATURE-----

@@ -1,18 +1,18 @@
 Package: wrong-notebook-desktop
-Version: 2026.12.26
+Version: 2026.12.31
 License: MIT
 Vendor: margrop <margrop@users.noreply.github.com>
 Architecture: amd64
 Maintainer: margrop <margrop@users.noreply.github.com>
-Installed-Size: 416184
+Installed-Size: 416279
 Depends: libnss3, libgtk-3-0, libxss1, libasound2 | libasound2t64, libgbm1, xdg-utils
 Recommends: libappindicator3-1
 Section: default
 Priority: optional
 Homepage: https://github.com/margrop/wrong-notebook
-Filename: pool/main/w/wrong-notebook-desktop/WrongNotebook-Linux-2026.12.26-amd64.deb
-Size: 137179912
-SHA256: 7015ebe7433d2a3aa2c0585b73ae76488a6d723704488b4880d3972c6fa494de
+Filename: pool/main/w/wrong-notebook-desktop/WrongNotebook-Linux-2026.12.31-amd64.deb
+Size: 137187888
+SHA256: 0a4f3843a0d21cfc7867b4a66824226f18e6ad01d8acd2b7f61289e3a9177b0d
 Description: 小马错题本
   错题本桌面版：内置服务端，开箱即用
 
